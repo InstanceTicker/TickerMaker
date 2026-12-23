@@ -2372,14 +2372,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mctetsudou.net",
-  "text": "mctetsudou.net",
-  "icon": "1",
-  "id": 1211,
-  "db_id": 389
- },
- {
-  "kind": "node",
   "fqdn": "meganekeesu.tokyo",
   "text": "meganekeesu.tokyo",
   "icon": "1",
@@ -2674,14 +2666,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "md.nakn.jp",
-  "text": "md.nakn.jp",
-  "icon": "1",
-  "id": 1246,
-  "db_id": 754
- },
- {
-  "kind": "node",
   "fqdn": "mstdn.nan1.casa",
   "text": "mstdn.nan1.casa",
   "icon": "1",
@@ -2730,15 +2714,6 @@
   "icon": "1",
   "id": 1252,
   "db_id": 422
- },
- {
-  "kind": "node",
-  "fqdn": "mastodon.nekomimi.jp",
-  "text": "..nekomimi.jp",
-  "icon": "1",
-  "id": 1253,
-  "sicon": 66,
-  "db_id": 103
  },
  {
   "kind": "node",
@@ -2860,14 +2835,6 @@
   "icon": "1",
   "id": 1268,
   "db_id": 843
- },
- {
-  "kind": "node",
-  "fqdn": "mastodon.noraworld.com",
-  "text": "..noraworld.com",
-  "icon": "1",
-  "id": 1269,
-  "db_id": 141
  },
  {
   "kind": "node",
@@ -3790,15 +3757,6 @@
   "icon": "1",
   "id": 1379,
   "db_id": 271
- },
- {
-  "kind": "node",
-  "fqdn": "mastodon.xn--t8jzbl7g.jp",
-  "sname": "mastodon.おったぺ.jp",
-  "text": "m..おったぺ.jp",
-  "icon": "1",
-  "id": 1380,
-  "db_id": 747
  },
  {
   "kind": "node",
@@ -7086,14 +7044,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "md.ilyamikcoder.com",
-  "text": "md.ilyamikcoder.com",
-  "icon": "2",
-  "id": 1813,
-  "db_id": 3402
- },
- {
-  "kind": "node",
   "fqdn": "lyingvoid.social",
   "text": "lyingvoid.social",
   "icon": "2",
@@ -7437,14 +7387,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mastodon.fun",
-  "text": "mastodon.fun",
-  "icon": "2",
-  "id": 1859,
-  "db_id": 3038
- },
- {
-  "kind": "node",
   "fqdn": "mastodon.green",
   "text": "mastodon.green",
   "icon": "2",
@@ -7530,14 +7472,6 @@
   "icon": "2",
   "id": 1870,
   "db_id": 2636
- },
- {
-  "kind": "node",
-  "fqdn": "mastodon.ngo",
-  "text": "mastodon.ngo",
-  "icon": "2",
-  "id": 1871,
-  "db_id": 2907
  },
  {
   "kind": "node",
@@ -7725,14 +7659,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mastouille.fr",
-  "text": "mastouille.fr",
-  "icon": "2",
-  "id": 1896,
-  "db_id": 2770
- },
- {
-  "kind": "node",
   "fqdn": "mastoxiv.page",
   "text": "mastoxiv.page",
   "icon": "2",
@@ -7835,14 +7761,6 @@
   "icon": "2",
   "id": 1909,
   "db_id": 2912
- },
- {
-  "kind": "node",
-  "fqdn": "melon.computer",
-  "text": "melon.computer",
-  "icon": "2",
-  "id": 1910,
-  "db_id": 2913
  },
  {
   "kind": "node",
@@ -9705,14 +9623,6 @@
   "icon": "2",
   "id": 2141,
   "db_id": 3532
- },
- {
-  "kind": "node",
-  "fqdn": "mastodon.starshipchangeling.net",
-  "text": "..starshipchangeling.net",
-  "icon": "2",
-  "id": 2142,
-  "db_id": 3535
  },
  {
   "kind": "node",
@@ -12317,14 +12227,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mi.caind.live",
-  "text": "mi.caind.live",
-  "icon": "4",
-  "id": 2483,
-  "db_id": 2436
- },
- {
-  "kind": "node",
   "fqdn": "misskey.caligula-sea.net",
   "text": "..caligula-sea.net",
   "icon": "4",
@@ -13182,14 +13084,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mi.irunu.co",
-  "text": "mi.irunu.co",
-  "icon": "4",
-  "id": 2618,
-  "db_id": 1624
- },
- {
-  "kind": "node",
   "fqdn": "m.isle.moe",
   "text": "m.isle.moe",
   "icon": "4",
@@ -13782,22 +13676,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mayohiga.net",
-  "text": "mayohiga.net",
-  "icon": "4",
-  "id": 2700,
-  "db_id": 1401
- },
- {
-  "kind": "node",
-  "fqdn": "mede.family",
-  "text": "mede.family",
-  "icon": "4",
-  "id": 2701,
-  "db_id": 2486
- },
- {
-  "kind": "node",
   "fqdn": "yam.menac.at",
   "text": "yam.menac.at",
   "icon": "4",
@@ -13811,14 +13689,6 @@
   "icon": "4",
   "id": 2703,
   "db_id": 1486
- },
- {
-  "kind": "node",
-  "fqdn": "meron.cloud",
-  "text": "meron.cloud",
-  "icon": "4",
-  "id": 2704,
-  "db_id": 2204
  },
  {
   "kind": "node",
@@ -13843,14 +13713,6 @@
   "icon": "4",
   "id": 2707,
   "db_id": 1369
- },
- {
-  "kind": "node",
-  "fqdn": "mfmf.club",
-  "text": "mfmf.club",
-  "icon": "4",
-  "id": 2708,
-  "db_id": 3775
  },
  {
   "kind": "node",
@@ -14366,14 +14228,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mi.myhr.space",
-  "text": "mi.myhr.space",
-  "icon": "4",
-  "id": 2777,
-  "db_id": 2453
- },
- {
-  "kind": "node",
   "fqdn": "mystics-den.club",
   "text": "mystics-den.club",
   "icon": "4",
@@ -14427,14 +14281,6 @@
   "icon": "4",
   "id": 2784,
   "db_id": 3813
- },
- {
-  "kind": "node",
-  "fqdn": "mi.nakn.jp",
-  "text": "mi.nakn.jp",
-  "icon": "4",
-  "id": 2785,
-  "db_id": 3804
  },
  {
   "kind": "node",
@@ -14670,14 +14516,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mi.nr1a.inc",
-  "text": "mi.nr1a.inc",
-  "icon": "4",
-  "id": 2816,
-  "db_id": 1063
- },
- {
-  "kind": "node",
   "fqdn": "omaka.nr1a.inc",
   "text": "omaka.nr1a.inc",
   "icon": "4",
@@ -14699,14 +14537,6 @@
   "icon": "4",
   "id": 2820,
   "db_id": 1093
- },
- {
-  "kind": "node",
-  "fqdn": "mi.nukumori-gay.space",
-  "text": "mi.nukumori-gay.space",
-  "icon": "4",
-  "id": 2821,
-  "db_id": 2517
  },
  {
   "kind": "node",
@@ -18001,14 +17831,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "meow.day",
-  "text": "meow.day",
-  "icon": "a",
-  "id": 3255,
-  "db_id": 2278
- },
- {
-  "kind": "node",
   "fqdn": "mstdn.minnanasi.net",
   "text": "mstdn.minnanasi.net",
   "icon": "a",
@@ -18312,14 +18134,6 @@
   "icon": "d",
   "id": 3294,
   "db_id": 2566
- },
- {
-  "kind": "node",
-  "fqdn": "mi.kanikani.ooo",
-  "text": "mi.kanikani.ooo",
-  "icon": "d",
-  "id": 3295,
-  "db_id": 2567
  },
  {
   "kind": "node",
@@ -19679,14 +19493,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "meedan.social",
-  "text": "meedan.social",
-  "icon": "w",
-  "id": 3482,
-  "db_id": 3605
- },
- {
-  "kind": "node",
   "fqdn": "saurier.social",
   "text": "saurier.social",
   "icon": "w",
@@ -19753,14 +19559,6 @@
   "icon": "x",
   "id": 3490,
   "db_id": 2580
- },
- {
-  "kind": "node",
-  "fqdn": "mi.signboard.fun",
-  "text": "mi.signboard.fun",
-  "icon": "x",
-  "id": 3491,
-  "db_id": 2583
  },
  {
   "kind": "node",
