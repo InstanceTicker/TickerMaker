@@ -3867,14 +3867,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "line.yamanote.tokyo.jp",
-  "text": "line.yamanote.tokyo.jp",
-  "icon": "1",
-  "id": 1389,
-  "db_id": 417
- },
- {
-  "kind": "node",
   "fqdn": "yasaiseikatsu.net",
   "text": "yasaiseikatsu.net",
   "icon": "1",
@@ -4560,14 +4552,6 @@
   "icon": "2",
   "id": 1480,
   "db_id": 2738
- },
- {
-  "kind": "node",
-  "fqdn": "m.benui.ca",
-  "text": "m.benui.ca",
-  "icon": "2",
-  "id": 1481,
-  "db_id": 2810
  },
  {
   "kind": "node",
@@ -5872,14 +5856,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mastodon.floe.earth",
-  "text": "..floe.earth",
-  "icon": "2",
-  "id": 1658,
-  "db_id": 3590
- },
- {
-  "kind": "node",
   "fqdn": "flokinet.social",
   "text": "flokinet.social",
   "icon": "2",
@@ -6974,14 +6950,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "liker.social",
-  "text": "liker.social",
-  "icon": "2",
-  "id": 1795,
-  "db_id": 3037
- },
- {
-  "kind": "node",
   "fqdn": "lily.network",
   "text": "lily.network",
   "icon": "2",
@@ -7142,27 +7110,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "machines.social",
-  "text": "machines.social",
-  "icon": "2",
-  "id": 1816,
-  "db_id": 3486
- },
- {
-  "kind": "node",
   "fqdn": "mastodon.macsnet.cz",
   "text": "..macsnet.cz",
   "icon": "2",
   "id": 1817,
   "db_id": 3173
- },
- {
-  "kind": "node",
-  "fqdn": "magnificentbeardsfan.club",
-  "text": "magnificentbeardsfan.c..",
-  "icon": "2",
-  "id": 1818,
-  "db_id": 3275
  },
  {
   "kind": "node",
@@ -7260,14 +7212,6 @@
   "icon": "2",
   "id": 1830,
   "db_id": 3078
- },
- {
-  "kind": "node",
-  "fqdn": "masto.design",
-  "text": "masto.design",
-  "icon": "2",
-  "id": 1831,
-  "db_id": 3237
  },
  {
   "kind": "node",
@@ -7738,14 +7682,6 @@
   "icon": "2",
   "id": 1889,
   "db_id": 3094
- },
- {
-  "kind": "node",
-  "fqdn": "mao.mastodonhub.com",
-  "text": "mao.mastodonhub.com",
-  "icon": "2",
-  "id": 1890,
-  "db_id": 2905
  },
  {
   "kind": "node",
@@ -11938,14 +11874,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "m.4869.homes",
-  "text": "m.4869.homes",
-  "icon": "4",
-  "id": 2422,
-  "db_id": 2199
- },
- {
-  "kind": "node",
   "fqdn": "misskey.5ouma.me",
   "text": "..5ouma.me",
   "icon": "4",
@@ -12437,14 +12365,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "makai.chaotic.ninja",
-  "text": "makai.chaotic.ninja",
-  "icon": "4",
-  "id": 2491,
-  "db_id": 3732
- },
- {
-  "kind": "node",
   "fqdn": "m.chariri.moe",
   "text": "m.chariri.moe",
   "icon": "4",
@@ -12483,14 +12403,6 @@
   "icon": "4",
   "id": 2498,
   "db_id": 1760
- },
- {
-  "kind": "node",
-  "fqdn": "m.chomechome.jp",
-  "text": "m.chomechome.jp",
-  "icon": "4",
-  "id": 2499,
-  "db_id": 3808
  },
  {
   "kind": "node",
@@ -13147,14 +13059,6 @@
   "icon": "4",
   "id": 2601,
   "db_id": 2442
- },
- {
-  "kind": "node",
-  "fqdn": "m.huling.org",
-  "text": "m.huling.org",
-  "icon": "4",
-  "id": 2602,
-  "db_id": 1518
  },
  {
   "kind": "node",
@@ -14278,14 +14182,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "majatalo.misteli.in.net",
-  "text": "majatalo.misteli.in.net",
-  "icon": "4",
-  "id": 2753,
-  "db_id": 1542
- },
- {
-  "kind": "node",
   "fqdn": "mitsukey.cf",
   "text": "mitsukey.cf",
   "icon": "4",
@@ -14779,14 +14675,6 @@
   "icon": "4",
   "id": 2816,
   "db_id": 1063
- },
- {
-  "kind": "node",
-  "fqdn": "lo.nr1a.inc",
-  "text": "lo.nr1a.inc",
-  "icon": "4",
-  "id": 2817,
-  "db_id": 1064
  },
  {
   "kind": "node",
@@ -15655,14 +15543,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "m.smdr.io",
-  "text": "m.smdr.io",
-  "icon": "4",
-  "id": 2928,
-  "db_id": 1090
- },
- {
-  "kind": "node",
   "fqdn": "snow-white.xyz",
   "text": "snow-white.xyz",
   "icon": "4",
@@ -15908,14 +15788,6 @@
   "icon": "4",
   "id": 2959,
   "db_id": 1508
- },
- {
-  "kind": "node",
-  "fqdn": "lovelive-misskey.t1nyb0x.cloud",
-  "text": "lovelive-misskey..",
-  "icon": "4",
-  "id": 2960,
-  "db_id": 3778
  },
  {
   "kind": "node",
@@ -16647,14 +16519,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "m.ytpmv.info",
-  "text": "m.ytpmv.info",
-  "icon": "4",
-  "id": 3056,
-  "db_id": 2197
- },
- {
-  "kind": "node",
   "fqdn": "yuan.im",
   "text": "yuan.im",
   "icon": "4",
@@ -17005,14 +16869,6 @@
   "icon": "5",
   "id": 3101,
   "db_id": 1850
- },
- {
-  "kind": "node",
-  "fqdn": "libre.video",
-  "text": "libre.video",
-  "icon": "5",
-  "id": 3103,
-  "db_id": 1816
  },
  {
   "kind": "node",
@@ -18563,14 +18419,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "lugnasad.eu",
-  "text": "lugnasad.eu",
-  "icon": "f",
-  "id": 3310,
-  "db_id": 956
- },
- {
-  "kind": "node",
   "fqdn": "friendica.mrpetovan.com",
   "text": "..mrpetovan.com",
   "icon": "f",
@@ -18864,14 +18712,6 @@
   "icon": "l",
   "id": 3349,
   "db_id": 1337
- },
- {
-  "kind": "node",
-  "fqdn": "lm.korako.me",
-  "text": "lm.korako.me",
-  "icon": "l",
-  "id": 3350,
-  "db_id": 1322
  },
  {
   "kind": "node",
@@ -19216,14 +19056,6 @@
   "icon": "o",
   "id": 3396,
   "db_id": 2873
- },
- {
-  "kind": "node",
-  "fqdn": "mage.town",
-  "text": "mage.town",
-  "icon": "o",
-  "id": 3397,
-  "db_id": 3579
  },
  {
   "kind": "node",
@@ -20653,14 +20485,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "luna.vg",
-  "text": "luna.vg",
-  "icon": "A",
-  "id": 3602,
-  "db_id": 3295
- },
- {
-  "kind": "node",
   "fqdn": "midnight.delivery",
   "text": "midnight.delivery",
   "icon": "A",
@@ -21005,14 +20829,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "m.keepy.moe",
-  "text": "m.keepy.moe",
-  "icon": "C",
-  "id": 3646,
-  "db_id": 3837
- },
- {
-  "kind": "node",
   "fqdn": "kitsunesoba.com",
   "text": "kitsunesoba.com",
   "icon": "C",
@@ -21045,14 +20861,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "magiasskey.magialabs.blog",
-  "text": "magiasskey..",
-  "icon": "C",
-  "id": 3653,
-  "db_id": 3758
- },
- {
-  "kind": "node",
   "fqdn": "universe.noridev.moe",
   "text": "..noridev.moe",
   "icon": "C",
@@ -21066,22 +20874,6 @@
   "icon": "C",
   "id": 3655,
   "db_id": 2123
- },
- {
-  "kind": "node",
-  "fqdn": "m.tkngh.jp",
-  "text": "m.tkngh.jp",
-  "icon": "C",
-  "id": 3656,
-  "db_id": 3760
- },
- {
-  "kind": "node",
-  "fqdn": "love.xn--vusz0j.life",
-  "text": "love.幼女.life",
-  "icon": "C",
-  "id": 3657,
-  "db_id": 3809
  },
  {
   "kind": "node",
