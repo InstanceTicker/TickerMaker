@@ -12235,14 +12235,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "mk.chiwa.net",
-  "text": "mk.chiwa.net",
-  "icon": "4",
-  "id": 2497,
-  "db_id": 2488
- },
- {
-  "kind": "node",
   "fqdn": "xn--s8w913fdga.chn.moe",
   "sname": "铜锣湾.chn.moe",
   "text": "铜锣湾.chn.moe",
@@ -12393,14 +12385,6 @@
   "icon": "4",
   "id": 2521,
   "db_id": 2366
- },
- {
-  "kind": "node",
-  "fqdn": "mk.depra.net",
-  "text": "mk.depra.net",
-  "icon": "4",
-  "id": 2522,
-  "db_id": 2482
  },
  {
   "kind": "node",
@@ -13852,22 +13836,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misspi.net",
-  "text": "misspi.net",
-  "icon": "4",
-  "id": 2752,
-  "db_id": 2494
- },
- {
-  "kind": "node",
-  "fqdn": "mitsukey.cf",
-  "text": "mitsukey.cf",
-  "icon": "4",
-  "id": 2754,
-  "db_id": 1695
- },
- {
-  "kind": "node",
   "fqdn": "mivatter.com",
   "text": "mivatter.com",
   "icon": "4",
@@ -13948,27 +13916,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.mofumofu.me",
-  "text": "..mofumofu.me",
-  "icon": "4",
-  "id": 2765,
-  "db_id": 2477
- },
- {
-  "kind": "node",
   "fqdn": "mogeko.monster",
   "text": "mogeko.monster",
   "icon": "4",
   "id": 2766,
   "db_id": 3739
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.mokocup.dev",
-  "text": "..mokocup.dev",
-  "icon": "4",
-  "id": 2767,
-  "db_id": 1408
  },
  {
   "kind": "node",
@@ -14268,14 +14220,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.noeling.com",
-  "text": "..noeling.com",
-  "icon": "4",
-  "id": 2809,
-  "db_id": 2168
- },
- {
-  "kind": "node",
   "fqdn": "misskey.noellabo.jp",
   "text": "のえすきー",
   "icon": "4",
@@ -14337,14 +14281,6 @@
   "icon": "4",
   "id": 2819,
   "db_id": 2498
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.nukora.jp",
-  "text": "..nukora.jp",
-  "icon": "4",
-  "id": 2820,
-  "db_id": 1093
  },
  {
   "kind": "node",
@@ -14636,14 +14572,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.pepabo.com",
-  "text": "..pepabo.com",
-  "icon": "4",
-  "id": 2858,
-  "db_id": 2391
- },
- {
-  "kind": "node",
   "fqdn": "mk.phreedom.club",
   "text": "..phreedom.club",
   "icon": "4",
@@ -14908,14 +14836,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.roolone.me",
-  "text": "..roolone.me",
-  "icon": "4",
-  "id": 2894,
-  "db_id": 3755
- },
- {
-  "kind": "node",
   "fqdn": "ussr.rumiserver.com",
   "text": "ussr.rumiserver.com",
   "icon": "4",
@@ -14956,14 +14876,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.sanao.dev",
-  "text": "..sanao.dev",
-  "icon": "4",
-  "id": 2900,
-  "db_id": 3762
- },
- {
-  "kind": "node",
   "fqdn": "sanotsuki.me",
   "text": "sanotsuki.me",
   "icon": "4",
@@ -15001,14 +14913,6 @@
   "icon": "4",
   "id": 2905,
   "db_id": 3788
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.secinet.jp",
-  "text": "..secinet.jp",
-  "icon": "4",
-  "id": 2906,
-  "db_id": 2117
  },
  {
   "kind": "node",
@@ -15109,14 +15013,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.shota.day",
-  "text": "..shota.day",
-  "icon": "4",
-  "id": 2919,
-  "db_id": 2448
- },
- {
-  "kind": "node",
   "fqdn": "misskey.shunrin.com",
   "text": "..shunrin.com",
   "icon": "4",
@@ -15146,14 +15042,6 @@
   "icon": "4",
   "id": 2923,
   "db_id": 2504
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.sk85.org",
-  "text": "..sk85.org",
-  "icon": "4",
-  "id": 2924,
-  "db_id": 3747
  },
  {
   "kind": "node",
@@ -15234,14 +15122,6 @@
   "icon": "4",
   "id": 2935,
   "db_id": 3734
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.srgr0.com",
-  "text": "..srgr0.com",
-  "icon": "4",
-  "id": 2936,
-  "db_id": 3765
  },
  {
   "kind": "node",
@@ -15397,14 +15277,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.syakesaba.com",
-  "text": "..syakesaba.com",
-  "icon": "4",
-  "id": 2957,
-  "db_id": 2457
- },
- {
-  "kind": "node",
   "fqdn": "mk.szkod.ovh",
   "text": "mk.szkod.ovh",
   "icon": "4",
@@ -15445,14 +15317,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.tailc0bbe.ts.net",
-  "text": "..tailc0bbe.ts.net",
-  "icon": "4",
-  "id": 2964,
-  "db_id": 3763
- },
- {
-  "kind": "node",
   "fqdn": "mk.taiy.me",
   "text": "mk.taiy.me",
   "icon": "4",
@@ -15469,27 +15333,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.takanotume24.com",
-  "text": "..takanotume24.com",
-  "icon": "4",
-  "id": 2967,
-  "db_id": 3726
- },
- {
-  "kind": "node",
   "fqdn": "misskey.takehi.to",
   "text": "..takehi.to",
   "icon": "4",
   "id": 2968,
   "db_id": 1759
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.takingalook.dev",
-  "text": "..takingalook.dev",
-  "icon": "4",
-  "id": 2969,
-  "db_id": 2118
  },
  {
   "kind": "node",
@@ -15546,14 +15394,6 @@
   "icon": "4",
   "id": 2976,
   "db_id": 1668
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.temama.soy",
-  "text": "..temama.soy",
-  "icon": "4",
-  "id": 2978,
-  "db_id": 1055
  },
  {
   "kind": "node",
@@ -16029,14 +15869,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.xsns.jp",
-  "text": "misskey.xsns.jp",
-  "icon": "4",
-  "id": 3041,
-  "db_id": 4260
- },
- {
-  "kind": "node",
   "fqdn": "ouchimisskey.xsns.jp",
   "text": "ouchimisskey.xsns.jp",
   "icon": "4",
@@ -16085,14 +15917,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "misskey.yakishamo.com",
-  "text": "..yakishamo.com",
-  "icon": "4",
-  "id": 3051,
-  "db_id": 2497
- },
- {
-  "kind": "node",
   "fqdn": "yamashita.social",
   "text": "yamashita.social",
   "icon": "4",
@@ -16130,14 +15954,6 @@
   "icon": "4",
   "id": 3057,
   "db_id": 1729
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.yude.jp",
-  "text": "..yude.jp",
-  "icon": "4",
-  "id": 3058,
-  "db_id": 1526
  },
  {
   "kind": "node",
@@ -16186,14 +16002,6 @@
   "icon": "4",
   "id": 3065,
   "db_id": 3720
- },
- {
-  "kind": "node",
-  "fqdn": "misskey.yurut.net",
-  "text": "..yurut.net ",
-  "icon": "4",
-  "id": 3066,
-  "db_id": 1641
  },
  {
   "kind": "node",
