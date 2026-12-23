@@ -754,14 +754,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "august-don.site",
-  "text": "august-don.site",
-  "icon": "1",
-  "id": 1017,
-  "db_id": 171
- },
- {
-  "kind": "node",
   "fqdn": "mstdn.b-shock.org",
   "text": "..b-shock.org",
   "icon": "1",
@@ -4379,14 +4371,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "arguos.com",
-  "text": "arguos.com",
-  "icon": "2",
-  "id": 1449,
-  "db_id": 2731
- },
- {
-  "kind": "node",
   "fqdn": "artatomic.social",
   "text": "artatomic.social",
   "icon": "2",
@@ -4408,14 +4392,6 @@
   "icon": "2",
   "id": 1452,
   "db_id": 2726
- },
- {
-  "kind": "node",
-  "fqdn": "astrodon.social",
-  "text": "astrodon.social",
-  "icon": "2",
-  "id": 1453,
-  "db_id": 3114
  },
  {
   "kind": "node",
@@ -4448,14 +4424,6 @@
   "icon": "2",
   "id": 1457,
   "db_id": 2728
- },
- {
-  "kind": "node",
-  "fqdn": "austintexas.social",
-  "text": "austintexas.social",
-  "icon": "2",
-  "id": 1458,
-  "db_id": 3349
  },
  {
   "kind": "node",
@@ -4547,14 +4515,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "baraag.net",
-  "text": "baraag.net",
-  "icon": "2",
-  "id": 1470,
-  "db_id": 2734
- },
- {
-  "kind": "node",
   "fqdn": "bark.lgbt",
   "text": "bark.lgbt",
   "icon": "2",
@@ -4616,14 +4576,6 @@
   "icon": "2",
   "id": 1478,
   "db_id": 3076
- },
- {
-  "kind": "node",
-  "fqdn": "bell.bz",
-  "text": "bell.bz",
-  "icon": "2",
-  "id": 1479,
-  "db_id": 3485
  },
  {
   "kind": "node",
@@ -4713,14 +4665,6 @@
   "icon": "2",
   "id": 1490,
   "db_id": 3348
- },
- {
-  "kind": "node",
-  "fqdn": "bitcoinhackers.org",
-  "text": "bitcoinhackers.org",
-  "icon": "2",
-  "id": 1491,
-  "db_id": 2745
  },
  {
   "kind": "node",
@@ -5843,14 +5787,6 @@
   "icon": "2",
   "id": 1630,
   "db_id": 3689
- },
- {
-  "kind": "node",
-  "fqdn": "an.errant.cloud",
-  "text": "an.errant.cloud",
-  "icon": "2",
-  "id": 1631,
-  "db_id": 3427
  },
  {
   "kind": "node",
@@ -11401,14 +11337,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "arachnid.town",
-  "text": "arachnid.town",
-  "icon": "3",
-  "id": 2317,
-  "db_id": 3246
- },
- {
-  "kind": "node",
   "fqdn": "xxx.azyobuzi.net",
   "text": "xxx.azyobuzi.net",
   "icon": "3",
@@ -11422,14 +11350,6 @@
   "icon": "3",
   "id": 2319,
   "db_id": 1289
- },
- {
-  "kind": "node",
-  "fqdn": "blovice.bahnhof.cz",
-  "text": "blovice.bahnhof.cz",
-  "icon": "3",
-  "id": 2320,
-  "db_id": 875
  },
  {
   "kind": "node",
@@ -12475,14 +12395,6 @@
   "icon": "4",
   "id": 2454,
   "db_id": 2193
- },
- {
-  "kind": "node",
-  "fqdn": "awscommunity.social",
-  "text": "awscommunity.social",
-  "icon": "4",
-  "id": 2455,
-  "db_id": 1434
  },
  {
   "kind": "node",
@@ -18611,14 +18523,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "blog.nikisoft.one",
-  "text": "blog.nikisoft.one",
-  "icon": "9",
-  "id": 3225,
-  "db_id": 1868
- },
- {
-  "kind": "node",
   "fqdn": "microblog.pivox.net",
   "text": "microblog.pivox.net",
   "icon": "9",
@@ -19034,14 +18938,6 @@
   "icon": "b",
   "id": 3278,
   "db_id": 701
- },
- {
-  "kind": "node",
-  "fqdn": "book.dansmonorage.blue",
-  "text": "..dansmonorage.blue",
-  "icon": "b",
-  "id": 3279,
-  "db_id": 685
  },
  {
   "kind": "node",
@@ -19789,14 +19685,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "bladerunner.social",
-  "text": "bladerunner.social",
-  "icon": "o",
-  "id": 3375,
-  "db_id": 3669
- },
- {
-  "kind": "node",
   "fqdn": "herd.bovid.space",
   "text": "herd.bovid.space",
   "icon": "o",
@@ -20333,14 +20221,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "bikeshed.party",
-  "text": "bikeshed.party",
-  "icon": "s",
-  "id": 3443,
-  "db_id": 877
- },
- {
-  "kind": "node",
   "fqdn": "charcha.cc",
   "text": "charcha.cc",
   "icon": "s",
@@ -20505,14 +20385,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "bmu.beerinacan.com",
-  "text": "..beerinacan.com",
-  "icon": "t",
-  "id": 3464,
-  "db_id": 2324
- },
- {
-  "kind": "node",
   "fqdn": "bird.makeup",
   "text": "bird.makeup",
   "icon": "t",
@@ -20542,14 +20414,6 @@
   "icon": "t",
   "id": 3468,
   "db_id": 2312
- },
- {
-  "kind": "node",
-  "fqdn": "birdsite.noitl.space",
-  "text": "..noitl.space",
-  "icon": "t",
-  "id": 3469,
-  "db_id": 693
  },
  {
   "kind": "node",
@@ -20590,14 +20454,6 @@
   "icon": "t",
   "id": 3474,
   "db_id": 2319
- },
- {
-  "kind": "node",
-  "fqdn": "bird.zvo.io",
-  "text": "..zvo.io",
-  "icon": "t",
-  "id": 3475,
-  "db_id": 2326
  },
  {
   "kind": "node",
@@ -20790,14 +20646,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "blue.misteli.in.net",
-  "text": "blue.misteli.in.net",
-  "icon": "y",
-  "id": 3499,
-  "db_id": 1185
- },
- {
-  "kind": "node",
   "fqdn": "k.my-sky.blue",
   "text": "k.my-sky.blue",
   "icon": "y",
@@ -20855,14 +20703,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "blue.syaku.me",
-  "text": "blue.syaku.me",
-  "icon": "y",
-  "id": 3507,
-  "db_id": 1186
- },
- {
-  "kind": "node",
   "fqdn": "k.tkngh.jp",
   "text": "k.tkngh.jp",
   "icon": "y",
@@ -20900,14 +20740,6 @@
   "icon": "z",
   "id": 3512,
   "db_id": 4428
- },
- {
-  "kind": "node",
-  "fqdn": "audio.agate.blue",
-  "text": "..agate.blue",
-  "icon": "z",
-  "id": 3513,
-  "db_id": 4418
  },
  {
   "kind": "node",
@@ -22161,14 +21993,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "barkle.chat",
-  "text": "barkle.chat",
-  "icon": "F",
-  "id": 3675,
-  "db_id": 2542
- },
- {
-  "kind": "node",
   "fqdn": "parcel.birdnest.day",
   "text": "parcel.birdnest.day",
   "icon": "F",
@@ -22805,14 +22629,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "binky.fish",
-  "text": "binky.fish",
-  "icon": "I",
-  "id": 3755,
-  "db_id": 1634
- },
- {
-  "kind": "node",
   "fqdn": "cats.city",
   "text": "cats.city",
   "icon": "I",
@@ -23186,14 +23002,6 @@
   "icon": "J",
   "id": 3802,
   "db_id": 1741
- },
- {
-  "kind": "node",
-  "fqdn": "bin.pol.social",
-  "text": "bin.pol.social",
-  "icon": "K",
-  "id": 3803,
-  "db_id": 1957
  },
  {
   "kind": "node",
