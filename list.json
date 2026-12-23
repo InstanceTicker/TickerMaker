@@ -165,17 +165,6 @@
   "tcolor": "#fc2"
  },
  {
-  "id": 16,
-  "kind": "soft",
-  "var": "g",
-  "name": "Guppe",
-  "data": "data:image/webp;base64,UklGRiQBAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSLYAAAABgGPb2rHn/oqtznZnlKzMOhWH8KcyepUZg23btm3jBp+GEBETAKmqzoMdAHCKKdZDquP8wclyAlSJUw+slRI9/U0OBruX3ZKfef+Mg7L01aWrJDlfskWSH7kwDTk5eaP4OwXnPFH/RSVLgaDTb5HHT7GrMAC6iPHL/YO3rzm/qEaRCUsIGlsbWaTnaJH8LvBZpBYSd5gQOPWF7OyXfz1m8gzr/7UZyYN9zSU5YqkAdAkN44VaAFZQOCBIAAAAMAMAnQEqGAAOAD+92uBmPjgtpzAIA8A3iWwArDlAAiZyAAC+JdsFlcarb9nnc8BPY8kNO9PzhGzMl0Vznu43Ru5WeIQKIUAA",
-  "width": 24,
-  "bcolor": "#eef",
-  "scolor": "#fff",
-  "tcolor": "#833"
- },
- {
   "id": 17,
   "kind": "soft",
   "var": "h",
