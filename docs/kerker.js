@@ -86,7 +86,7 @@ function fill(template, vals) {
 const BRAND = {
   "{tit}": "#TickerMaker",
   "{titj}": "ティッカー・メイカー",
-  "{titurl}": "https://t.weep.jp",
+  "{titurl}": "https://github.com/InstanceTicker/TickerMaker",
   "{license}": "(C)2018-2026 #TickerMaker and #InstanceTicker by weepjp Released under the MIT license. ( Based on custom.css of (C)2018 kyori19 and (C)2019 yi0713 )"
 };
 function version62(){
