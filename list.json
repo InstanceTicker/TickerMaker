@@ -891,14 +891,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "cosmedn.net",
-  "text": "cosmedn.net",
-  "icon": "1",
-  "id": 1035,
-  "db_id": 773
- },
- {
-  "kind": "node",
   "fqdn": "costodon.social",
   "text": "costodon.social",
   "icon": "1",
@@ -1018,14 +1010,6 @@
   "icon": "1",
   "id": 1050,
   "db_id": 598
- },
- {
-  "kind": "node",
-  "fqdn": "dsj-toot.com",
-  "text": "dsj-toot.com",
-  "icon": "1",
-  "id": 1051,
-  "db_id": 802
  },
  {
   "kind": "node",
@@ -5076,14 +5060,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "compostintraining.club",
-  "text": "compostintraining.club",
-  "icon": "2",
-  "id": 1545,
-  "db_id": 3163
- },
- {
-  "kind": "node",
   "fqdn": "computerfairi.es",
   "text": "computerfairi.es",
   "icon": "2",
@@ -5253,14 +5229,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "darkfriend.social",
-  "text": "darkfriend.social",
-  "icon": "2",
-  "id": 1567,
-  "db_id": 2634
- },
- {
-  "kind": "node",
   "fqdn": "social.data.coop",
   "text": "..data.coop",
   "icon": "2",
@@ -5286,27 +5254,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "dcerberus.com",
-  "text": "dcerberus.com",
-  "icon": "2",
-  "id": 1571,
-  "db_id": 3322
- },
- {
-  "kind": "node",
   "fqdn": "social.kyiv.dcomm.net.ua",
   "text": "..kyiv.dcomm.net.ua",
   "icon": "2",
   "id": 1572,
   "db_id": 3493
- },
- {
-  "kind": "node",
-  "fqdn": "deacon.social",
-  "text": "deacon.social",
-  "icon": "2",
-  "id": 1573,
-  "db_id": 3400
  },
  {
   "kind": "node",
@@ -5569,27 +5521,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "dt.gl",
-  "text": "dt.gl",
-  "icon": "2",
-  "id": 1606,
-  "db_id": 3580
- },
- {
-  "kind": "node",
   "fqdn": "duck.haus",
   "text": "duck.haus",
   "icon": "2",
   "id": 1607,
   "db_id": 3344
- },
- {
-  "kind": "node",
-  "fqdn": "duli.world",
-  "text": "duli.world",
-  "icon": "2",
-  "id": 1608,
-  "db_id": 2933
  },
  {
   "kind": "node",
@@ -5677,14 +5613,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "electroverse.tech",
-  "text": "electroverse.tech",
-  "icon": "2",
-  "id": 1619,
-  "db_id": 3652
- },
- {
-  "kind": "node",
   "fqdn": "elekk.xyz",
   "text": "elekk.xyz",
   "icon": "2",
@@ -5706,30 +5634,6 @@
   "icon": "2",
   "id": 1622,
   "db_id": 2783
- },
- {
-  "kind": "node",
-  "fqdn": "elonsucks.org",
-  "text": "elonsucks.org",
-  "icon": "2",
-  "id": 1623,
-  "db_id": 3464
- },
- {
-  "kind": "node",
-  "fqdn": "emacs.ch",
-  "text": "emacs.ch",
-  "icon": "2",
-  "id": 1624,
-  "db_id": 3338
- },
- {
-  "kind": "node",
-  "fqdn": "emacsen.net",
-  "text": "emacsen.net",
-  "icon": "2",
-  "id": 1625,
-  "db_id": 2784
  },
  {
   "kind": "node",
@@ -12783,14 +12687,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "cosmisskey.cc",
-  "text": "cosmisskey.cc",
-  "icon": "4",
-  "id": 2513,
-  "db_id": 2420
- },
- {
-  "kind": "node",
   "fqdn": "cozy-space.blue",
   "text": "cozy-space.blue",
   "icon": "4",
@@ -12831,14 +12727,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "darnell.moe",
-  "text": "darnell.moe",
-  "icon": "4",
-  "id": 2519,
-  "db_id": 1106
- },
- {
-  "kind": "node",
   "fqdn": "myamisskey.ddo.jp",
   "text": "myamisskey.ddo.jp",
   "icon": "4",
@@ -12871,27 +12759,11 @@
  },
  {
   "kind": "node",
-  "fqdn": "dicekey.jp",
-  "text": "dicekey.jp",
-  "icon": "4",
-  "id": 2524,
-  "db_id": 2210
- },
- {
-  "kind": "node",
   "fqdn": "hey.ditatompel.com",
   "text": "hey.ditatompel.com",
   "icon": "4",
   "id": 2525,
   "db_id": 2514
- },
- {
-  "kind": "node",
-  "fqdn": "dlsiteparadise.net",
-  "text": "dlsiteparadise.net",
-  "icon": "4",
-  "id": 2526,
-  "db_id": 1393
  },
  {
   "kind": "node",
@@ -12919,14 +12791,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "doushishokun.com",
-  "text": "doushishokun.com",
-  "icon": "4",
-  "id": 2530,
-  "db_id": 3741
- },
- {
-  "kind": "node",
   "fqdn": "drdr.club",
   "text": "drdr.club",
   "icon": "4",
@@ -12948,22 +12812,6 @@
   "icon": "4",
   "id": 2533,
   "db_id": 3816
- },
- {
-  "kind": "node",
-  "fqdn": "edgechip.net",
-  "text": "edgechip.net",
-  "icon": "4",
-  "id": 2534,
-  "db_id": 1522
- },
- {
-  "kind": "node",
-  "fqdn": "eenyoe.net",
-  "text": "eenyoe.net",
-  "icon": "4",
-  "id": 2535,
-  "db_id": 3797
  },
  {
   "kind": "node",
@@ -12999,14 +12847,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "erisly.social",
-  "text": "erisly.social",
-  "icon": "4",
-  "id": 2540,
-  "db_id": 1443
- },
- {
-  "kind": "node",
   "fqdn": "twely.etn.icu",
   "text": "twely.etn.icu",
   "icon": "4",
@@ -13020,14 +12860,6 @@
   "icon": "4",
   "id": 2542,
   "db_id": 2183
- },
- {
-  "kind": "node",
-  "fqdn": "existentialis.me",
-  "text": "existentialis.me",
-  "icon": "4",
-  "id": 2543,
-  "db_id": 2185
  },
  {
   "kind": "node",
@@ -14567,14 +14399,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "darapapa.misskey.one",
-  "text": "darapapa.misskey.one",
-  "icon": "4",
-  "id": 2738,
-  "db_id": 4255
- },
- {
-  "kind": "node",
   "fqdn": "kuroyuki-server.misskey.one",
   "text": "kuroyuki-..misskey.one",
   "icon": "4",
@@ -15684,14 +15508,6 @@
   "icon": "4",
   "id": 2879,
   "db_id": 2544
- },
- {
-  "kind": "node",
-  "fqdn": "den.raccoon.quest",
-  "text": "den.raccoon.quest",
-  "icon": "4",
-  "id": 2880,
-  "db_id": 1059
  },
  {
   "kind": "node",
@@ -18115,14 +17931,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "eorzea.photos",
-  "text": "eorzea.photos",
-  "icon": "8",
-  "id": 3185,
-  "db_id": 1556
- },
- {
-  "kind": "node",
   "fqdn": "federated.photos",
   "text": "federated.photos",
   "icon": "8",
@@ -18970,14 +18778,6 @@
   "icon": "d",
   "id": 3295,
   "db_id": 2567
- },
- {
-  "kind": "node",
-  "fqdn": "dolphin.lepsir.net",
-  "text": "dolphin.lepsir.net",
-  "icon": "d",
-  "id": 3296,
-  "db_id": 2565
  },
  {
   "kind": "node",
@@ -20620,14 +20420,6 @@
   "icon": "z",
   "id": 3514,
   "db_id": 4422
- },
- {
-  "kind": "node",
-  "fqdn": "dance.with.tewi.and.reisen",
-  "text": "..and.reisen",
-  "icon": "z",
-  "id": 3515,
-  "db_id": 4421
  },
  {
   "kind": "node",
