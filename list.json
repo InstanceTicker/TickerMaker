@@ -12206,14 +12206,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "2248.live",
-  "text": "2248.live",
-  "icon": "4",
-  "id": 2417,
-  "db_id": 1080
- },
- {
-  "kind": "node",
   "fqdn": "2done.club",
   "text": "2done.club",
   "icon": "4",
@@ -19821,14 +19813,6 @@
   "icon": "o",
   "id": 3367,
   "db_id": 3174
- },
- {
-  "kind": "node",
-  "fqdn": "503junk.house",
-  "text": "503junk.house",
-  "icon": "o",
-  "id": 3368,
-  "db_id": 3372
  },
  {
   "kind": "node",
