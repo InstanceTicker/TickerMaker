@@ -12230,14 +12230,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "45sukey.net",
-  "text": "45sukey.net",
-  "icon": "4",
-  "id": 2421,
-  "db_id": 3745
- },
- {
-  "kind": "node",
   "fqdn": "m.4869.homes",
   "text": "m.4869.homes",
   "icon": "4",
@@ -12291,14 +12283,6 @@
   "icon": "4",
   "id": 2428,
   "db_id": 1642
- },
- {
-  "kind": "node",
-  "fqdn": "9ineverse.com",
-  "text": "9ineverse.com",
-  "icon": "4",
-  "id": 2429,
-  "db_id": 2447
  },
  {
   "kind": "node",
@@ -14554,14 +14538,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "a1.miclear.casa",
-  "text": "a1.miclear.casa",
-  "icon": "4",
-  "id": 2711,
-  "db_id": 2399
- },
- {
-  "kind": "node",
   "fqdn": "mikancat-lab.com",
   "text": "mikancat-lab.com",
   "icon": "4",
@@ -15743,14 +15719,6 @@
   "icon": "4",
   "id": 2859,
   "db_id": 1789
- },
- {
-  "kind": "node",
-  "fqdn": "16bit.picopico.party",
-  "text": "16bit.picopico.party",
-  "icon": "4",
-  "id": 2860,
-  "db_id": 2543
  },
  {
   "kind": "node",
@@ -17236,14 +17204,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "alabasky.xsns.jp",
-  "text": "alabasky.xsns.jp",
-  "icon": "4",
-  "id": 3046,
-  "db_id": 4274
- },
- {
-  "kind": "node",
   "fqdn": "suimisskey.xsns.jp",
   "text": "suimisskey.xsns.jp",
   "icon": "4",
@@ -18294,14 +18254,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "7graphics.art",
-  "text": "7graphics.art",
-  "icon": "8",
-  "id": 3178,
-  "db_id": 1576
- },
- {
-  "kind": "node",
   "fqdn": "polaroid.absturztau.be",
   "text": "p..absturztau.be",
   "icon": "8",
@@ -18859,14 +18811,6 @@
   "icon": "a",
   "id": 3248,
   "db_id": 2248
- },
- {
-  "kind": "node",
-  "fqdn": "3pm.jasminetea.uk",
-  "text": "3pm.jasminetea.uk",
-  "icon": "a",
-  "id": 3249,
-  "db_id": 2275
  },
  {
   "kind": "node",
@@ -19493,14 +19437,6 @@
   "icon": "f",
   "id": 3327,
   "db_id": 938
- },
- {
-  "kind": "node",
-  "fqdn": "a.gup.pe",
-  "text": "a.gup.pe",
-  "icon": "g",
-  "id": 3328,
-  "db_id": 1017
  },
  {
   "kind": "node",
@@ -21186,14 +21122,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "am.pirateradio.social",
-  "text": "am.pirateradio.social",
-  "icon": "z",
-  "id": 3539,
-  "db_id": 4405
- },
- {
-  "kind": "node",
   "fqdn": "fw.ponychord.rocks",
   "text": "fw.ponychord.rocks",
   "icon": "z",
@@ -21311,14 +21239,6 @@
   "icon": "A",
   "id": 3555,
   "db_id": 916
- },
- {
-  "kind": "node",
-  "fqdn": "akkoremaji.club",
-  "text": "akkoremaji.club",
-  "icon": "A",
-  "id": 3556,
-  "db_id": 1118
  },
  {
   "kind": "node",
@@ -21530,14 +21450,6 @@
  },
  {
   "kind": "node",
-  "fqdn": "akkos.fritu.re",
-  "text": "akkos.fritu.re",
-  "icon": "A",
-  "id": 3583,
-  "db_id": 915
- },
- {
-  "kind": "node",
   "fqdn": "genserver.social",
   "text": "genserver.social",
   "icon": "A",
@@ -21559,14 +21471,6 @@
   "icon": "A",
   "id": 3586,
   "db_id": 1012
- },
- {
-  "kind": "node",
-  "fqdn": "ak.hrmk.uk",
-  "text": "ak.hrmk.uk",
-  "icon": "A",
-  "id": 3587,
-  "db_id": 1029
  },
  {
   "kind": "node",
@@ -21655,14 +21559,6 @@
   "icon": "A",
   "id": 3598,
   "db_id": 1031
- },
- {
-  "kind": "node",
-  "fqdn": "ak.lavenderfield.xyz",
-  "text": "ak.lavenderfield.xyz",
-  "icon": "A",
-  "id": 3599,
-  "db_id": 998
  },
  {
   "kind": "node",
@@ -23814,14 +23710,6 @@
   "icon": "S",
   "id": 3868,
   "db_id": 4043
- },
- {
-  "kind": "node",
-  "fqdn": "activitypub.stigatle.no",
-  "text": "..stigatle.no",
-  "icon": "S",
-  "id": 3869,
-  "db_id": 4037
  },
  {
   "kind": "node",
