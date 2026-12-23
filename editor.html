@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#TickerMaker</title>
+<style>
+  /* 見た目は ticker.weep.jp に合わせた: 背景 #222233、ヘッダーは青緑→濃紺グラデーション、
+     枠線は灰色の細線、角丸なし・影なしのフラットなボックス */
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;background:#222233;margin:0;color:#eee}
+  a{color:#fff}
+  header{background:linear-gradient(90deg,#227687,#324466);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid #b7b7b7;margin:10px}
+  header b{font-size:16px;text-decoration:underline}
+  header .hd-logo{height:42px;width:42px;border-radius:9px;background:#fff}
+  .loadbox{background:rgba(0,0,0,.25);border:1px solid #858585;padding:6px 10px;font-size:13px}
+  .loadbox input{max-width:180px;color:#fff}
+  .ok{color:#7ee787}.ng{color:#ffa198}
+  .card{background:#222233;border:1px solid #858585;padding:14px}
+  .row{padding:6px 10px;cursor:pointer;border-bottom:1px solid #3a3a55;font-size:13px;display:flex;gap:8px;align-items:center}
+  .row:hover{background:#2b2b47}.row.sel{background:#324466}
+  .frm{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;align-items:center;font-size:14px}
+  .frm input[type=text],.frm input[type=number],.frm select{width:100%;padding:6px;box-sizing:border-box;background:#191927;color:#eee;border:1px solid #858585}
+  select{background:#191927;color:#eee;border:1px solid #858585;padding:6px}
+  .colorwrap{display:flex;gap:6px;align-items:center}
+  .colorwrap input[type=color]{width:44px;height:30px;padding:0;border:1px solid #858585;background:#191927}
+  .colorwrap input[type=text]{flex:1}
+  button{padding:7px 14px;border:1px solid #b7b7b7;background:#324466;color:#fff;cursor:pointer;font-weight:bold}
+  button.sub{background:#3a3f55}button.danger{background:#7a2a2a}button.green{background:#227687}
+  button.mini{padding:2px 8px;font-size:12px;font-weight:normal}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+  input[type=text]{background:#191927;color:#eee;border:1px solid #858585}
+  #preview{background:#191b22;border:1px solid #858585;padding:14px;color:#eee}
+  #preview .status{background:#282c37;padding:10px 12px;margin:10px 0}
+  #preview .status a{color:#9baec8;text-decoration:none}
+  #preview .status p{margin:6px 0 0;color:#d9e1e8;font-size:13px}
+  #preview .compose-form{background:#282c37;padding:10px 12px;min-height:20px}
+  #preview .getting-started__footer{background:#282c37;padding:4px 12px;margin-top:10px}
+  #preview .status__display-name,#preview .notification__display-name{color:#9baec8;text-decoration:none;display:block;background:#282c37;padding:10px 12px;margin:10px 0}
+  textarea{width:100%;height:220px;font-family:monospace;white-space:pre;box-sizing:border-box;background:#191927;color:#eee;border:1px solid #858585}
+  .muted{color:#9a9ab0;font-size:12px}
+  .note{border:1px solid #858585;padding:8px 10px;background:rgba(0,0,0,.25);font-size:13px}
+  .state{font-size:11px;color:#9a9ab0;white-space:nowrap}
+  .state.on{color:#ffb454}
+  #soft-icon-preview,#indiv-icon-preview{width:20px;height:20px;object-fit:contain;background:#888}
+  #tabs{display:flex;gap:8px;padding:0 10px;margin-bottom:10px;flex-wrap:wrap}
+  .tabbtn{background:#222233}
+  .tabbtn.active{background:#227687}
+  .tabbtn:disabled{opacity:.45;cursor:default}
+  .tabpage{margin:0 10px 10px}
+  #results .status{background:#282c37;padding:10px 12px;margin:10px 0;cursor:pointer}
+  #results .status:hover{outline:1px solid #227687}
+  #results .status a{color:#9baec8;text-decoration:none}
+  #results .status p{margin:6px 0 0;color:#d9e1e8;font-size:13px}
+  #results .cap{font-size:12px;color:#9a9ab0;margin:-4px 0 10px}
+  #a-soft{font-size:17px;font-weight:bold;margin:8px 0 2px}
+  #a-soft.unknown{color:#ffa198}
+  .candrow{display:block;padding:3px 0;font-size:13px}
+  .icobox{display:flex;flex-direction:column;gap:4px;align-items:flex-start;font-size:11px;color:#9a9ab0;max-width:150px}
+  .icobox img{width:48px;height:48px;object-fit:contain;background:#888}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px;box-sizing:border-box}
+  .modal-box{background:#222233;border:1px solid #858585;padding:16px;max-width:420px;width:100%;box-sizing:border-box}
+  .modal-box p{margin:0 0 14px;line-height:1.6}
+  .modal-box .btns{justify-content:flex-end;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <img class="hd-logo" src="data:image/png;base64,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" alt="みよんみよん">
+  <b>#TickerMaker</b>
+  <span id="dirty" style="font-size:12px"></span>
+  <select id="lang-select" style="margin-left:auto" title="Language"></select>
+</header>
+
+<nav id="tabs">
+  <button data-tab="load" class="tabbtn" data-i18n="tab_load">読み込み</button>
+  <button data-tab="search" class="tabbtn active" data-i18n="tab_search">検索・プレビュー</button>
+  <button data-tab="edit" class="tabbtn" data-i18n="tab_edit">サーバー編集</button>
+  <button data-tab="icon" class="tabbtn" data-i18n="tab_icon">個別アイコン</button>
+  <button data-tab="soft" class="tabbtn" data-i18n="tab_soft">ソフトウェア既定値</button>
+  <button data-tab="temp" class="tabbtn" data-i18n="tab_temp">テンプレート</button>
+  <button data-tab="save" class="tabbtn" data-i18n="tab_save">保存・生成</button>
+</nav>
+
+<main id="main-area">
+
+  <section class="card tabpage" id="tab-load" style="display:none">
+    <h3 style="margin-top:0" data-i18n="load_title">読み込み</h3>
+    <p data-i18n-html="load_desc">編集するデータを選んでください。「同梱されたファイルを読み込む」は、このページに埋め込まれている list.json / type.json を読み込みます（編集途中の内容は初期状態に戻りますので、編集後は必ず保存して下さい。）。<br>「ファイルから読み込む」は、自分の list.json と type.json を選んで読み込みます。</p>
+    <div class="btns">
+      <button class="green" id="load-embedded" data-i18n="load_embedded">同梱されたファイルを読み込む</button>
+      <button class="sub" id="load-from-file" data-i18n="load_from_file">ファイルから読み込む</button>
+    </div>
+    <div id="load-file-area" style="display:none">
+      <p class="loadbox">list.json <input type="file" id="load-list" accept=".json"> <span id="st-list" class="ng">未読込</span></p>
+      <p class="loadbox">type.json <input type="file" id="load-type" accept=".json"> <span id="st-type" class="ng">未読込</span></p>
+      <p class="muted" data-i18n="load_note">両方そろうと、検索画面へ進みます。</p>
+    </div>
+  </section>
+
+  <section class="card tabpage" id="tab-search">
+    <div class="btns" style="margin-top:0">
+      <span>mod <select id="pv-mod"></select></span>
+      <span>type <select id="pv-type"></select></span>
+      <input type="text" id="search" data-i18n-ph="search_ph" placeholder="fqdn / sname / 表示テキスト / ソフトウェア名で検索" style="flex:1;padding:7px">
+      <button id="add-server" data-i18n="add_server">＋ 新規サーバー</button>
+    </div>
+    <p class="muted"><span id="count"></span> <span data-i18n="search_note">選択中の mod / type での実際の表示そのままで出ます。クリックすると、そのサーバーの編集画面へ進みます。</span></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="card tabpage" id="tab-edit" style="display:none">
+    <div class="btns" style="margin-top:0">
+      <button class="sub" id="back-search" data-i18n="back_search">← 検索に戻る</button>
+      <b id="edit-title">サーバー編集</b>
+    </div>
+    <div id="assist-panel" class="note" style="display:none;margin-bottom:10px">
+      <h3 style="margin-top:0" data-i18n="assist_title">サーバー情報の取得</h3>
+      <p class="muted" data-i18n="assist_note">入力したサーバーの nodeinfo / API / manifest から、ソフトウェア・名前・アイコンの候補を取得します。CORS 等の制限で取得できない場合があります。その場合は手入力してください。</p>
+      <div class="frm">
+        <label>fqdn</label>
+        <span class="colorwrap"><input type="text" id="a-fqdn" placeholder="mastodon.social" style="flex:1"><button type="button" id="a-fetch" data-i18n="assist_fetch">情報を取得</button></span>
+      </div>
+      <div id="a-result" style="display:none">
+        <div id="a-soft"></div>
+        <div id="a-soft-sub" class="muted"></div>
+        <h4 data-i18n="assist_text_title">表示テキストの候補</h4>
+        <div id="a-text-cands"></div>
+        <div class="frm" style="margin-top:6px">
+          <label data-i18n="assist_trim">端折り加工</label>
+          <select id="a-trim">
+            <option value="none" data-i18n="assist_trim_none">そのまま</option>
+            <option value="texto" data-i18n="assist_trim_texto">長い場合は端折る（幅24＋「..」）</option>
+            <option value="sub" data-i18n="assist_trim_sub">サブドメインを端折る（..example.com 形式）</option>
+          </select>
+          <label data-i18n="assist_preview">加工後のプレビュー</label>
+          <span class="colorwrap"><input type="text" id="a-text-preview" readonly style="flex:1"><button type="button" class="sub mini" id="a-apply-text" data-i18n="assist_apply_text">このテキストを使う</button></span>
+        </div>
+        <h4 data-i18n="assist_icons_title">アイコンの候補</h4>
+        <div id="a-icons" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+        <p class="muted" id="a-icon-msg"></p>
+      </div>
+      <div class="btns">
+        <button class="green" id="a-commit" data-i18n="assist_add">この内容で追加する</button>
+        <button class="sub" id="a-cancel" data-i18n="assist_cancel">キャンセル</button>
+      </div>
+    </div>
+    <div id="edit-noselect" class="note" style="display:none" data-i18n="no_server_selected">サーバーが選択されていません。検索画面でサーバーを選んでください。</div>
+    <div id="edit-body">
+      <div id="preview"></div>
+      <h3 data-i18n="server_settings">サーバーの設定</h3>
+      <div class="frm">
+        <label>fqdn</label><input type="text" id="f-fqdn">
+        <label data-i18n="label_sname">sname (402/430用)</label><input type="text" id="f-sname" data-i18n-ph="sname_ph" placeholder="空なら fqdn で照合します">
+        <label data-i18n="label_text">表示テキスト</label><input type="text" id="f-text">
+        <label data-i18n="label_icon">アイコン (soft)</label>
+        <span class="colorwrap"><img id="soft-icon-preview" alt=""><select id="f-icon" style="flex:1"></select></span>
+      </div>
+      <h3 data-i18n="ovr_title">type1/5/6 の個別上書き</h3>
+      <p class="muted" data-i18n="ovr_note">type0 はソフトウェア既定値のみで描かれます。ここでの上書きは type1/5/6 に効きます（type6 では文字色 tcolor の上書きは効きません）。既定値と同じ値を入れると上書きは外れます。</p>
+      <div class="frm">
+        <label data-i18n="label_bcolor">背景色 bcolor</label>
+        <span class="colorwrap"><input type="color" id="c-bcolor"><input type="text" id="f-bcolor"><span class="state" id="st-bcolor"></span><button type="button" class="sub mini" id="rst-bcolor" data-i18n="reset_default">既定に戻す</button></span>
+        <label data-i18n="label_scolor">縁取り色 scolor</label>
+        <span class="colorwrap"><input type="color" id="c-scolor"><input type="text" id="f-scolor"><span class="state" id="st-scolor"></span><button type="button" class="sub mini" id="rst-scolor" data-i18n="reset_default">既定に戻す</button></span>
+        <label data-i18n="label_tcolor">文字色 tcolor</label>
+        <span class="colorwrap"><input type="color" id="c-tcolor"><input type="text" id="f-tcolor"><span class="state" id="st-tcolor"></span><button type="button" class="sub mini" id="rst-tcolor" data-i18n="reset_default">既定に戻す</button></span>
+        <label data-i18n="label_width">幅 width</label>
+        <span class="colorwrap"><input type="number" id="f-width" min="1" max="80" step="1" style="flex:1"><span class="state" id="st-width"></span><button type="button" class="sub mini" id="rst-width" data-i18n="reset_default">既定に戻す</button></span>
+        <label data-i18n="label_bicon">帯の地色 bicon</label>
+        <span class="colorwrap"><input type="text" id="f-bicon" data-i18n-ph="bicon_ph" placeholder="色コード / transparent"><span class="state" id="st-bicon"></span><button type="button" class="sub mini" id="rst-bicon" data-i18n="reset_default">既定に戻す</button></span>
+      </div>
+      <p class="muted" id="pad-info"></p>
+      <p class="muted" data-i18n-html="bicon_note">bicon は、type2 / type3 用のテンプレートがある場合にアイコン領域の帯の地色を変えます。標準の type.json では type2 / type3 を廃止したため、現在は生成に効きません。空欄なら type 既定（type2 は #fff、type3 は #000）、<b>transparent</b> で帯そのものが消えます。</p>
+      <div class="btns">
+        <button id="go-icon" data-i18n="go_icon">個別アイコンの設定へ →</button>
+        <button class="sub" id="go-soft" data-i18n="go_soft">このソフトウェアの既定値を編集 →</button>
+      </div>
+      <div class="btns">
+        <button class="danger" id="del-server" data-i18n="delete_server">このサーバーを削除</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card tabpage" id="tab-icon" style="display:none">
+    <div class="btns" style="margin-top:0">
+      <button class="sub" id="back-edit" data-i18n="back_edit">← サーバー編集に戻る</button>
+      <b id="icon-title">個別アイコン</b>
+    </div>
+    <p class="note" data-i18n-html="icon_policy"><b>配布方針:</b> TickerMaker の配布データに収録できるのは<b>ソフトウェアのロゴのみ</b>です。個別アイコンは、自分のリストで使うための機能です（個人アイコンの提供・収録は GitHub のプッシュ／プルリクでのみ受け付けます）。</p>
+    <div id="icon-noselect" class="note" style="display:none" data-i18n="no_server_selected">サーバーが選択されていません。検索画面でサーバーを選んでください。</div>
+    <div id="icon-body">
+      <div class="frm">
+        <label data-i18n="icon_target">対象サーバー</label><span id="icon-server-name"></span>
+        <label data-i18n="icon_state">現在の状態</label>
+        <span class="colorwrap">
+          <img id="indiv-icon-preview" alt="">
+          <span id="indiv-status" style="font-size:12px;flex:1">なし</span>
+        </span>
+        <label data-i18n="icon_set_image">画像を設定</label>
+        <span class="colorwrap">
+          <input type="file" id="f-indiv" accept="image/*" style="max-width:220px">
+          <button type="button" class="sub" id="indiv-clear" data-i18n="clear">解除</button>
+        </span>
+      </div>
+      <p class="muted" data-i18n="icon_note">特別枠で全体の上限10件まで。画像は 1KB 以下（14×14 の WebP 推奨）。変数名は encode(id) で自動的に決まります。</p>
+      <p class="muted" id="indiv-count"></p>
+      <h3 data-i18n="icon_list_title">個別アイコン設定済みのサーバー</h3>
+      <div id="icon-list"></div>
+    </div>
+  </section>
+
+  <section class="card tabpage" id="tab-soft" style="display:none">
+    <h3 style="margin-top:0" data-i18n="tab_soft">ソフトウェア既定値</h3>
+    <div class="frm">
+      <label data-i18n="label_software">ソフトウェア</label>
+      <span class="colorwrap"><img id="soft-icon-preview2" alt="" style="width:20px;height:20px;object-fit:contain;background:#888"><select id="soft-select" style="flex:1"></select></span>
+      <label data-i18n="label_usage">使用サーバー数</label><span id="soft-usage"></span>
+      <label data-i18n="label_name">名前</label><input type="text" id="s-name">
+      <label data-i18n="label_width">幅 width</label><input type="number" id="s-width" min="1" max="80" step="1">
+      <label data-i18n="label_def_bcolor">既定 bcolor</label>
+      <span class="colorwrap"><input type="color" id="cs-bcolor"><input type="text" id="sf-bcolor"></span>
+      <label data-i18n="label_def_scolor">既定 scolor</label>
+      <span class="colorwrap"><input type="color" id="cs-scolor"><input type="text" id="sf-scolor"></span>
+      <label data-i18n="label_def_tcolor">既定 tcolor</label>
+      <span class="colorwrap"><input type="color" id="cs-tcolor"><input type="text" id="sf-tcolor"></span>
+      <label data-i18n="label_logo">ロゴ画像</label><span id="soft-data-info" class="muted"></span>
+    </div>
+    <p class="muted" data-i18n="soft_note">既定値を変えると、そのソフトウェアのサーバー全部の表示が変わります（type1/5/6 で個別上書きしている項目は除く）。ロゴ画像データそのものはここでは編集しません。</p>
+  </section>
+
+  <section class="card tabpage" id="tab-temp" style="display:none">
+    <h3 style="margin-top:0" data-i18n="temp_title">テンプレート編集（type.json）</h3>
+    <p style="border:1px solid #a33;padding:8px 10px;background:rgba(122,42,42,.25)" data-i18n-html="temp_danger"><b>危険:</b> テンプレートは CSS 生成の心臓部です。壊すと全サーバーの出力が静かに壊れます。内容が分かる場合だけ触ってください。</p>
+    <label style="display:block;margin:8px 0"><input type="checkbox" id="temp-unlock"> <span data-i18n="temp_unlock">ロックを解除して編集する</span></label>
+    <textarea id="temp-json" disabled style="height:320px"></textarea>
+    <div class="btns">
+      <button class="danger" id="temp-apply" disabled data-i18n="temp_apply">この内容で type.json を差し替える</button>
+    </div>
+    <p class="muted" data-i18n="temp_note">差し替えは、含まれているマス全部がキー（"330-0" 形式）と必須項目をそろえている場合に受け付けます（全マスそろっていなくても構いません）。</p>
+  </section>
+
+  <section class="card tabpage" id="tab-save" style="display:none">
+    <h3 style="margin-top:0" data-i18n="tab_save">保存・生成</h3>
+    <div class="btns">
+      <button class="green" id="save-list" data-i18n="save_list">list.json を保存</button>
+      <button class="sub" id="save-type" data-i18n="save_type">type.json を保存</button>
+    </div>
+    <p class="muted" data-i18n="save_note">保存はダウンロード形式です（ブラウザからは元ファイルへ直接上書きできないため）。編集した JSON を kerker.js に通しても同じ CSS が出ます。</p>
+    <div class="btns">
+      <span>mod <select id="sv-mod"></select></span>
+      <span>type <select id="sv-type"></select></span>
+      <button id="out-css" data-i18n="out_css">CSS を出力</button>
+      <button class="green" id="save-css" data-i18n="save_css">CSS を保存</button>
+    </div>
+    <textarea id="css-out" data-i18n-ph="css_out_ph" placeholder="「CSS を出力」を押すと、ここに生成結果が出ます" readonly></textarea>
+  </section>
+</main>
+
+<div id="unsaved-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="unsaved-message">
+  <div class="modal-box">
+    <p id="unsaved-message" data-i18n="confirm_unsaved_load">編集中ですので、保存してからにしますか？</p>
+    <div class="btns">
+      <button id="unsaved-yes" class="green" data-i18n="confirm_yes">はい</button>
+      <button id="unsaved-no" class="sub" data-i18n="confirm_no">いいえ</button>
+    </div>
+  </div>
+</div>
+
+<style id="preview-style"></style>
+<style id="results-style"></style>
+
+<script>
+/* ==== TICKER CORE BEGIN ==== */
+/* CSS 生成コア (kerker.js と同一ロジック。DOM に触らないこと。
+   検証ハーネス typework/verify_editor.js がこのブロックを抽出して Node で実行する) */
+const INDIVIDUAL_LIMIT = 10;
+const XCHAR = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function encode62(v){
+  let r = "";
+  while (v > 0){ r = XCHAR[v % 62] + r; v = Math.floor(v / 62); }
+  return r || "0";
+}
+function tickerCommonVarNames(typesObj){
+  const names = new Set();
+  for (const cell of Object.values(typesObj)) for (const v of cell.common_vars) names.add(v.name);
+  return names;
+}
+function tickerIconVar(srv, typesObj){
+  // 個別アイコンの変数名判定: {ok:true, var} / {ok:false, reason:"noid"|"collision", var}
+  if (!srv.id) return { ok: false, reason: "noid", var: null };
+  const v = encode62(srv.id);
+  if (tickerCommonVarNames(typesObj).has(v)) return { ok: false, reason: "collision", var: v };
+  return { ok: true, var: v };
+}
+// ブランド用プレースホルダの置換表。type.json の prefix / tail に書かれた
+// {tit} {titj} {titurl} {license} {version} を生成時に実値へ置き換える。
+// プレースホルダの無いテンプレート (凍結再現用アーカイブ) は素通し。
+const BRAND = {
+  "{tit}": "#TickerMaker",
+  "{titj}": "ティッカー・メイカー",
+  "{titurl}": "https://ticker.weep.jp",
+  "{license}": "(C)2018-2026 #TickerMaker and #InstanceTicker by weepjp Released under the MIT license. ( Based on custom.css of (C)2018 kyori19 and (C)2019 yi0713 )"
+};
+function version62(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  let n = BigInt("" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()));
+  const A = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let s = "";
+  while (n > 0n) { s = A[Number(n % 62n)] + s; n = n / 62n; }
+  return s || "0";
+}
+function fillBrand(s){
+  let o = s;
+  for (const k in BRAND) o = o.split(k).join(BRAND[k]);
+  if (o.includes("{version}")) o = o.split("{version}").join(version62());
+  return o;
+}
+function tickerGenerate(listObj, typesObj, mod, type){
+  const tpl = typesObj[mod + "-" + type];
+  if (!tpl) throw new Error("type.json に " + mod + "-" + type + " がありません");
+  const soft = listObj.filter(e => e.kind === "soft").map(e => ({ id: e.var, name: e.name, data: e.data, width: e.width, bcolor: e.bcolor, scolor: e.scolor, tcolor: e.tcolor }));
+  const softByVar = Object.fromEntries(soft.map(sw => [sw.id, sw]));
+  const node = listObj.filter(e => e.kind === "node");
+
+  // 個別アイコン (icon_data) の専用変数割り当て (kerker.js と同じ規則)
+  const commonVarNames = tickerCommonVarNames(typesObj);
+  const individual = node.filter(s => s.icon_data);
+  if (individual.length > INDIVIDUAL_LIMIT) throw new Error("個別アイコンは上限 " + INDIVIDUAL_LIMIT + " 件です (現在 " + individual.length + " 件)");
+  const iconVarOf = new Map();
+  for (const s of individual){
+    if (!s.id) throw new Error("個別アイコンには id が必要です: " + s.fqdn);
+    const v = encode62(s.id);
+    if (commonVarNames.has(v)) throw new Error("個別アイコン対象外: " + s.fqdn + " (id " + s.id + " → --" + v + " が共通変数と衝突します)");
+    iconVarOf.set(s, v);
+  }
+
+  const useOvr = type !== "0";
+  let out = fillBrand(tpl.prefix);
+
+  // :root — 共通変数 + アイコン変数 (list.json の soft の並び)
+  const decls = [];
+  for (const v of tpl.common_vars) decls.push("--" + v.name + ":" + v.value + ";");
+  for (const sw of soft) decls.push("--" + sw.id + ":" + tpl.icon_value_pattern.split("{data}").join(sw.data) + ";");
+  for (const s of individual) decls.push("--" + iconVarOf.get(s) + ":" + tpl.icon_value_pattern.split("{data}").join(s.icon_data) + ";");
+  out += ":root{" + decls.join("") + "}";
+
+  // 固定ルール2件
+  out += tpl.after_root_separator + tpl.special_rules[0] + "}";
+  out += tpl.rule_separator + tpl.special_rules[1] + "}";
+
+  function fill(template, vals){
+    let o = template;
+    for (const k of ["lead_segment", "fqdn", "pad", "icon", "bcolor", "scolor", "tcolor", "text"]){
+      o = o.split("{" + k + "}").join(String(vals[k] ?? ""));
+    }
+    return o;
+  }
+
+  const padExc = tpl.ruleB_pad_exceptions || {};
+  for (const srv of node){
+    const d = softByVar[srv.icon] || {};
+    const ovr = useOvr ? (srv.ovr || {}) : {};
+    const width = ovr.width !== undefined ? ovr.width : d.width;
+    const pad = width + 3;
+    const vals = {
+      fqdn: mod === "330" ? srv.fqdn : (srv.sname || srv.fqdn),
+      pad,
+      icon: iconVarOf.get(srv) || srv.icon,
+      bcolor: ovr.bcolor !== undefined ? ovr.bcolor : d.bcolor,
+      scolor: ovr.scolor !== undefined ? ovr.scolor : d.scolor,
+      tcolor: ovr.tcolor !== undefined ? ovr.tcolor : d.tcolor,
+      text: srv.text,
+      lead_segment: "",
+    };
+    if (tpl.lead_segment_pattern){
+      const bicon = ovr.bicon;
+      if (bicon !== "transparent"){
+        const color = bicon !== undefined ? bicon : (type === "2" ? "#fff" : "#000");
+        vals.lead_segment = tpl.lead_segment_pattern
+          .split("{bicon}").join(color)
+          .split("{leadw}").join(String(pad - 2))
+          .split("{bcolor}").join(vals.bcolor);
+      }
+    }
+    out += tpl.rule_separator + fill(tpl.ruleA.selector, vals) + "{" + fill(tpl.ruleA.body, vals) + "}";
+    if (tpl.ruleB){
+      const valsB = padExc[vals.fqdn] !== undefined ? { ...vals, pad: padExc[vals.fqdn] } : vals;
+      out += tpl.rule_separator + fill(tpl.ruleB.selector, valsB) + "{" + fill(tpl.ruleB.body, valsB) + "}";
+    }
+  }
+
+  // tail の {size} / {list} は生成時の実数で置換する。プレースホルダの無い tail
+  // (凍結再現用アーカイブなど) はそのまま出す。サイズは tail 自身を含めた総バイト数
+  // を 1048576 で割って小数2桁 (凍結時の表記に合わせた計算)。
+  const tailTpl = fillBrand(tpl.tail).split("{list}").join(String(node.length));
+  let tail = tailTpl;
+  if (tailTpl.includes("{size}")) {
+    let sizeStr = "0.00";
+    for (let i = 0; i < 5; i++) {
+      tail = tailTpl.split("{size}").join(sizeStr);
+      const next = (new TextEncoder().encode(out + tail).length / 1048576).toFixed(2);
+      if (next === sizeStr) break;
+      sizeStr = next;
+      tail = tailTpl.split("{size}").join(sizeStr);
+    }
+  }
+  out += tail;
+  return out;
+}
+/* ==== TICKER CORE END ==== */
+</script>
+
+<script>
+"use strict";
+let listData = null;   // list.json の生配列 (保存時はこれをそのまま書き出す)
+let typeData = null;   // type.json の生オブジェクト
+let selObj = null;     // 選択中サーバー (node エントリへの参照)
+let addMode = false;   // 新規サーバー追加モード中は true (selObj は未登録の一時エントリ)
+let selSoftVar = null; // 既定値画面で選択中ソフトウェアの var
+let entered = false;
+let dirty = false;
+let genMod = "330", genType = "0";
+let currentTab = "search";
+
+const $ = id => document.getElementById(id);
+
+/* ---- 多言語 (lang.json) ----
+   文言は lang.json で管理する (ビルド時に index.html へ埋め込まれる。同梱が無い場合は同フォルダの lang.json を読む)。言語の追加は lang.json に
+   { "言語コード": { "label": "表示名", "strings": { キー: 文言 } } } を1つ足すだけでよい。
+   lang.json が読めない場合は、内蔵の最小辞書 (タブ名・主要見出し・読み込みまわり) で動く。
+   選択中言語にキーが無い場合は 英語 → 日本語 の順にフォールバックする。 */
+const BUILTIN_LANG = {
+  ja: { label: "日本語", strings: {
+    dirty: "● 未保存の変更あり",
+    load_title: "読み込み",
+    load_desc: "編集するデータを選んでください。「同梱されたファイルを読み込む」は、このページに埋め込まれている list.json / type.json を読み込みます（編集途中の内容は初期状態に戻りますので、編集後は必ず保存して下さい。）。<br>「ファイルから読み込む」は、自分の list.json と type.json を選んで読み込みます。",
+    load_embedded: "同梱されたファイルを読み込む",
+    load_from_file: "ファイルから読み込む",
+    confirm_unsaved_load: "編集中ですので、保存してからにしますか？",
+    confirm_yes: "はい", confirm_no: "いいえ",
+    load_note: "両方そろうと、検索画面へ進みます。",
+    status_loaded: "読込済み", status_unloaded: "未読込",
+    tab_load: "読み込み",
+    tab_search: "検索・プレビュー", tab_edit: "サーバー編集", tab_icon: "個別アイコン",
+    tab_soft: "ソフトウェア既定値", tab_temp: "テンプレート", tab_save: "保存・生成",
+    search_ph: "fqdn / sname / 表示テキスト / ソフトウェア名で検索",
+    add_server: "＋ 新規サーバー",
+    add_title: "新規サーバー追加",
+    assist_title: "サーバー情報の取得",
+    assist_note: "入力したサーバーの nodeinfo / API / manifest から、ソフトウェア・名前・アイコンの候補を取得します。CORS 等の制限で取得できない場合があります。その場合は手入力してください。",
+    assist_fetch: "情報を取得", assist_fetching: "取得中…",
+    assist_add: "この内容で追加する", assist_cancel: "キャンセル",
+    assist_need_fqdn: "fqdn を入力してください",
+    assist_dup: "{fqdn} は既に登録されています。そのサーバーの編集画面へ移動しますか？",
+    assist_no_info: "情報を取得できませんでした。ソフトウェアとテキストは手入力してください。",
+    assist_matched: "list.json のソフトウェア「{name}」に一致しました",
+    assist_unknown_soft: "未収録のソフトです（{name}）。近いソフトへは寄せないので、ソフトウェアは手動で選んでください。",
+    assist_sources: "取得できた情報: {list}",
+    assist_text_title: "表示テキストの候補",
+    assist_cand_fqdn: "fqdn そのまま", assist_cand_name: "インスタンス名",
+    assist_trim: "端折り加工", assist_trim_none: "そのまま",
+    assist_trim_texto: "長い場合は端折る（幅24＋「..」）",
+    assist_trim_sub: "サブドメインを端折る（..example.com 形式）",
+    assist_preview: "加工後のプレビュー", assist_apply_text: "このテキストを使う",
+    assist_icons_title: "アイコンの候補",
+    assist_use_icon: "個別アイコンとして使う",
+    assist_icon_set: "個別アイコンに設定しました",
+    assist_icon_display_only: "表示のみ（データとして取得できませんでした）",
+    assist_icon_too_big: "表示のみ（{size} バイトで 1KB を超えています）",
+    search_note: "選択中の mod / type での実際の表示そのままで出ます。クリックすると、そのサーバーの編集画面へ進みます。",
+    server_settings: "サーバーの設定", temp_title: "テンプレート編集（type.json）",
+    no_server_selected: "サーバーが選択されていません。検索画面でサーバーを選んでください。",
+    save_list: "list.json を保存", save_type: "type.json を保存",
+    out_css: "CSS を出力", save_css: "CSS を保存",
+    alert_need_data: "list.json と type.json を読み込んでください",
+    alert_need_list: "先に list.json を読み込んでください",
+    alert_load_failed: "{kind}.json の読み込みに失敗しました: {msg}",
+    err_list_format: "list.json の形式が違います (kind: soft / node の配列が必要です)",
+    err_type_format: "type.json の形式が違います (\"330-0\" などのキーを持つオブジェクトが必要です)"
+  } },
+  en: { label: "English", strings: {
+    dirty: "● Unsaved changes",
+    load_title: "Load files",
+    load_desc: "Choose the data to edit. 'Load the bundled files' loads the list.json / type.json embedded in this page (any edits in progress will be reset to their initial state, so be sure to save after editing).<br>'Load from files' lets you pick your own list.json and type.json.",
+    load_embedded: "Load the bundled files",
+    load_from_file: "Load from files",
+    confirm_unsaved_load: "You are in the middle of editing. Would you like to save first?",
+    confirm_yes: "Yes", confirm_no: "No",
+    load_note: "When both are loaded, you'll move on to the search screen.",
+    status_loaded: "Loaded", status_unloaded: "Not loaded",
+    tab_load: "Load",
+    tab_search: "Search & Preview", tab_edit: "Edit Server", tab_icon: "Individual Icon",
+    tab_soft: "Software Defaults", tab_temp: "Template", tab_save: "Save & Generate",
+    search_ph: "Search by fqdn / sname / display text / software name",
+    add_server: "+ New Server",
+    add_title: "Add New Server",
+    assist_title: "Fetch server info",
+    assist_note: "Gathers software, name and icon candidates from the server's nodeinfo / APIs / manifest. Some servers cannot be fetched due to CORS or other restrictions; in that case, please enter the details manually.",
+    assist_fetch: "Fetch info", assist_fetching: "Fetching…",
+    assist_add: "Add with these settings", assist_cancel: "Cancel",
+    assist_need_fqdn: "Enter the fqdn",
+    assist_dup: "{fqdn} is already registered. Move to its edit screen?",
+    assist_no_info: "No info could be fetched. Please choose the software and enter the text manually.",
+    assist_matched: "Matched the software '{name}' in list.json",
+    assist_unknown_soft: "This software is not in the list ({name}). It is not mapped to a similar one, so please choose the software manually.",
+    assist_sources: "Fetched from: {list}",
+    assist_text_title: "Display text candidates",
+    assist_cand_fqdn: "The fqdn itself", assist_cand_name: "Instance name",
+    assist_trim: "Shortening", assist_trim_none: "As-is",
+    assist_trim_texto: "Truncate if long (width 24 + '..')",
+    assist_trim_sub: "Drop the subdomain ('..example.com' style)",
+    assist_preview: "Processed preview", assist_apply_text: "Use this text",
+    assist_icons_title: "Icon candidates",
+    assist_use_icon: "Use as individual icon",
+    assist_icon_set: "Set as the individual icon",
+    assist_icon_display_only: "Display only (could not be fetched as data)",
+    assist_icon_too_big: "Display only ({size} bytes, over the 1KB limit)",
+    search_note: "Shown exactly as rendered with the selected mod / type. Click a result to edit that server.",
+    server_settings: "Server Settings", temp_title: "Template (type.json)",
+    no_server_selected: "No server selected. Pick a server on the search screen.",
+    save_list: "Save list.json", save_type: "Save type.json",
+    out_css: "Output CSS", save_css: "Save CSS",
+    alert_need_data: "Load list.json and type.json",
+    alert_need_list: "Load list.json first",
+    alert_load_failed: "Failed to load {kind}.json: {msg}",
+    err_list_format: "Invalid list.json format (an array of kind: soft / node entries is required)",
+    err_type_format: "Invalid type.json format (an object with keys like \"330-0\" is required)"
+  } }
+};
+let langData = null;   // lang.json の内容 (読めた場合のみ)
+let curLang = (() => {
+  try { const s = localStorage.getItem("tickermaker-lang"); if (s) return s; } catch(e){}
+  return (navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en";
+})();
+function langDict(){ return langData || BUILTIN_LANG; }
+function t(key, params){
+  const d = langDict();
+  let s;
+  if (d[curLang] && d[curLang].strings) s = d[curLang].strings[key];
+  if (s === undefined && d.en && d.en.strings) s = d.en.strings[key];
+  if (s === undefined && d.ja && d.ja.strings) s = d.ja.strings[key];
+  if (s === undefined && BUILTIN_LANG.en.strings[key] !== undefined) s = BUILTIN_LANG.en.strings[key];
+  if (s === undefined) s = BUILTIN_LANG.ja.strings[key];
+  if (s === undefined) s = key;
+  if (params) for (const k of Object.keys(params)) s = s.split("{" + k + "}").join(String(params[k]));
+  return s;
+}
+function buildLangSelect(){
+  const sel = $("lang-select");
+  const codes = Object.keys(langDict());
+  if (!codes.includes(curLang)) curLang = codes.includes("en") ? "en" : codes[0];
+  sel.innerHTML = "";
+  for (const code of codes){
+    const o = document.createElement("option");
+    o.value = code;
+    o.textContent = (langDict()[code] && langDict()[code].label) || code;
+    sel.appendChild(o);
+  }
+  sel.value = curLang;
+}
+function applyLang(){
+  document.documentElement.lang = curLang;
+  buildLangSelect();
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);
+  for (const el of document.querySelectorAll("[data-i18n-ph]")) el.placeholder = t(el.dataset.i18nPh);
+  setStatus("list", !!listData);
+  setStatus("type", !!typeData);
+  if (dirty) $("dirty").textContent = t("dirty");
+  if (entered) showTab(currentTab);
+}
+$("lang-select").addEventListener("change", e => {
+  curLang = e.target.value;
+  try { localStorage.setItem("tickermaker-lang", curLang); } catch(err){ /* 保存できなくても表示だけ切り替える */ }
+  applyLang();
+});
+
+function markDirty(){ dirty = true; $("dirty").textContent = t("dirty"); }
+function clearDirty(){ dirty = false; $("dirty").textContent = ""; }
+
+/* ---- 未保存の変更ガード ----
+   離脱時はブラウザ標準の確認のみ (カスタム文言や保存タブへの誘導は仕様で不可)。
+   読み込みで編集内容を破棄する直前だけ、自前モーダルで保存タブへ誘導できるようにする。 */
+let pendingGuardedLoad = null;
+function closeUnsavedModal(){ $("unsaved-modal").style.display = "none"; }
+function requestLoad(action){
+  if (!dirty){ action(); return; }
+  pendingGuardedLoad = action;
+  $("unsaved-modal").style.display = "";
+  $("unsaved-yes").focus();
+}
+$("unsaved-yes").addEventListener("click", () => {
+  pendingGuardedLoad = null;
+  closeUnsavedModal();
+  // ファイル読み込みを中止した場合も、保存後に同じファイルを選んで再試行できるようにする
+  $("load-list").value = "";
+  $("load-type").value = "";
+  showTab("save");
+});
+$("unsaved-no").addEventListener("click", () => {
+  const action = pendingGuardedLoad;
+  pendingGuardedLoad = null;
+  closeUnsavedModal();
+  if (action) action();
+});
+window.addEventListener("beforeunload", e => {
+  if (!dirty) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+function softEntries(){ return listData ? listData.filter(e => e.kind === "soft") : []; }
+function nodeEntries(){ return listData ? listData.filter(e => e.kind === "node") : []; }
+function softDefOf(srv){ return softEntries().find(x => x.var === (srv && srv.icon)) || null; }
+function softByVar(v){ return softEntries().find(x => x.var === v) || null; }
+function nextFreeId(){
+  let m = 1000; // サーバー id は 1001 から
+  for (const e of listData) if (e.id && e.id > m) m = e.id;
+  return m + 1;
+}
+function individualCount(){ return nodeEntries().filter(s => s.icon_data).length; }
+function keyOf(srv){ return genMod === "330" ? srv.fqdn : (srv.sname || srv.fqdn); }
+function hrefOf(srv){
+  return genMod === "330" ? "https://" + srv.fqdn + "/@sample" : "https://sample.example/@user@" + keyOf(srv);
+}
+function subsetList(nodes){ return [...softEntries(), ...nodes]; }
+function tryGenerate(listObj, mod, type){
+  try { return tickerGenerate(listObj, typeData, mod, type); }
+  catch(e){ console.warn("生成エラー:", e.message); return ""; }
+}
+
+/* ---- 画面遷移 (1画面1機能) ---- */
+function showTab(name){
+  if (!entered && name !== "load") name = "load"; // データ未読込の間は読み込み画面だけ
+  currentTab = name;
+  for (const p of document.querySelectorAll(".tabpage")) p.style.display = "none";
+  $("tab-" + name).style.display = "";
+  for (const b of document.querySelectorAll(".tabbtn")) b.classList.toggle("active", b.dataset.tab === name);
+  if (name === "search") renderResults();
+  if (name === "edit"){ $("assist-panel").style.display = addMode ? "" : "none"; fillServerForm(); refreshPreview(); }
+  if (name === "icon") refreshIconScreen();
+  if (name === "soft") fillSoftForm();
+  if (name === "temp" && typeData && !$("temp-json").value) $("temp-json").value = JSON.stringify(typeData, null, 1);
+  if (name === "save") syncModTypeSelects();
+}
+for (const b of document.querySelectorAll(".tabbtn")) b.addEventListener("click", () => showTab(b.dataset.tab));
+$("back-search").addEventListener("click", () => showTab("search"));
+$("back-edit").addEventListener("click", () => showTab("edit"));
+$("go-icon").addEventListener("click", () => showTab("icon"));
+$("go-soft").addEventListener("click", () => {
+  if (selObj){ selSoftVar = selObj.icon; showTab("soft"); }
+});
+
+/* ---- 読み込み ----
+   データの入口は読み込みタブの2択に一本化した (同フォルダの list.json/type.json を
+   黙って自動読込する旧挙動は廃止)。
+   - 同梱: ビルド時に index.html へ埋め込まれた list/type を読み込む (初期状態へのリセットを兼ねる)
+   - ファイルから: list.json と type.json の両方を選ぶと読み込んで検索画面へ進む */
+const EMBEDDED = window.EMBEDDED_FILES || null;
+const hasEmbedded = !!(EMBEDDED && EMBEDDED["list.json"] && EMBEDDED["type.json"]);
+let pendingLoad = { list: null, type: null }; // ファイルから読み込みで片方だけ選ばれた状態
+function setStatus(kind, ok){ const e = $("st-" + kind); if (!e) return; e.textContent = ok ? t("status_loaded") : t("status_unloaded"); e.className = ok ? "ok" : "ng"; }
+function validList(obj){ return Array.isArray(obj) && obj.some(e => e.kind === "soft") && obj.some(e => e.kind === "node"); }
+function validType(obj){ return !!obj && typeof obj === "object" && !Array.isArray(obj) && !!obj["330-0"]; }
+function setTabsEnabled(on){
+  for (const b of document.querySelectorAll(".tabbtn"))
+    if (b.dataset.tab !== "load") b.disabled = !on;
+}
+// list/type がそろったら編集状態を初期化して検索画面へ進む (初回読込・再読込共通)
+function commitData(listObj, typeObj){
+  listData = listObj;
+  typeData = typeObj;
+  entered = true;
+  pendingLoad = { list: null, type: null };
+  $("load-list").value = "";
+  $("load-type").value = "";
+  setStatus("list", true);
+  setStatus("type", true);
+  setTabsEnabled(true);
+  buildModTypeSelects();
+  buildIconSelects();
+  addMode = false;
+  selObj = nodeEntries().find(x => x.fqdn === "fedibird.com") || null;
+  $("search").value = "";
+  $("temp-json").value = "";
+  $("temp-unlock").checked = false;
+  $("temp-json").disabled = true;
+  $("temp-apply").disabled = true;
+  clearDirty();
+  showTab("search");
+}
+function loadEmbedded(){
+  if (!hasEmbedded) return;
+  // 埋め込みオブジェクト自体を編集で汚さないよう複製してから使う (何度でも初期状態に戻せる)
+  const clone = o => JSON.parse(JSON.stringify(o));
+  commitData(clone(EMBEDDED["list.json"]), clone(EMBEDDED["type.json"]));
+}
+$("load-embedded").addEventListener("click", () => { if (hasEmbedded) requestLoad(loadEmbedded); });
+$("load-from-file").addEventListener("click", () => { $("load-file-area").style.display = ""; });
+function loadFromFile(input, kind){
+  const f = input.files[0]; if (!f) return;
+  f.text().then(txt => {
+    let obj;
+    try {
+      obj = JSON.parse(txt);
+      if (kind === "list" && !validList(obj)) throw new Error(t("err_list_format"));
+      if (kind === "type" && !validType(obj)) throw new Error(t("err_type_format"));
+    } catch(e){ alert(t("alert_load_failed", { kind, msg: e.message })); input.value = ""; return; }
+    pendingLoad[kind] = obj;
+    setStatus(kind, true);
+    if (pendingLoad.list && pendingLoad.type){
+      const listObj = pendingLoad.list, typeObj = pendingLoad.type;
+      requestLoad(() => commitData(listObj, typeObj));
+    }
+  });
+}
+["list","type"].forEach(k => $("load-" + k).addEventListener("change", e => loadFromFile(e.target, k)));
+// lang.json は任意。埋め込みがあればそれを使い、無ければ同フォルダの lang.json を試す
+// (どちらも読めなくても内蔵辞書で動く)。
+if (EMBEDDED && EMBEDDED["lang.json"]){
+  langData = EMBEDDED["lang.json"];
+} else {
+  fetch("lang.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(obj => {
+      if (obj && typeof obj === "object" && !Array.isArray(obj)
+          && Object.values(obj).some(v => v && typeof v === "object" && v.strings)){
+        langData = obj;
+        applyLang();
+      }
+    })
+    .catch(() => {});
+}
+applyLang();
+// 起動時: 埋め込みデータがあれば同梱データを読み込んで検索画面から開始。
+// 無ければ (editor.html を直接開いた場合) 読み込みタブから開始し、同梱の選択肢は無効化する。
+if (hasEmbedded){
+  loadEmbedded();
+} else {
+  $("load-embedded").disabled = true;
+  setTabsEnabled(false);
+  showTab("load");
+}
+
+/* ---- mod / type 選択 (選択肢は type.json に存在するマスから動的に作る) ---- */
+function cellsOf(){
+  const byMod = {};
+  if (typeData) for (const k of Object.keys(typeData)){
+    const mm = k.match(/^(\d+)-(\d)$/); if (!mm) continue;
+    (byMod[mm[1]] = byMod[mm[1]] || []).push(mm[2]);
+  }
+  for (const k of Object.keys(byMod)) byMod[k].sort();
+  return byMod;
+}
+function buildModTypeSelects(){
+  const byMod = cellsOf();
+  const mods = Object.keys(byMod).sort();
+  if (!mods.length) return;
+  if (!mods.includes(genMod)) genMod = mods[0];
+  if (!byMod[genMod].includes(genType)) genType = byMod[genMod][0];
+  for (const id of ["pv-mod", "sv-mod"]){
+    const sel = $(id); sel.innerHTML = "";
+    for (const m2 of mods){ const o = document.createElement("option"); o.value = m2; o.textContent = m2; sel.appendChild(o); }
+    sel.value = genMod;
+  }
+  for (const id of ["pv-type", "sv-type"]){
+    const sel = $(id); sel.innerHTML = "";
+    for (const t2 of byMod[genMod]){ const o = document.createElement("option"); o.value = t2; o.textContent = t2; sel.appendChild(o); }
+    sel.value = genType;
+  }
+}
+function syncModTypeSelects(){ buildModTypeSelects(); }
+function bindModType(modId, typeId){
+  $(modId).addEventListener("change", e => { genMod = e.target.value; syncModTypeSelects(); renderResults(); refreshPreview(); });
+  $(typeId).addEventListener("change", e => { genType = e.target.value; syncModTypeSelects(); renderResults(); refreshPreview(); });
+}
+bindModType("pv-mod", "pv-type");
+bindModType("sv-mod", "sv-type");
+
+/* ---- 検索・プレビュー ---- */
+function renderResults(){
+  if (!listData) return;
+  const nodes = nodeEntries();
+  const q = $("search").value.trim().toLowerCase();
+  const box = $("results"); box.innerHTML = "";
+  if (!q){
+    $("count").textContent = t("count_all", { total: nodes.length });
+    $("results-style").textContent = "";
+    return;
+  }
+  const hits = nodes.filter(srv => {
+    const sw = softDefOf(srv);
+    return srv.fqdn.toLowerCase().includes(q)
+      || (srv.sname || "").toLowerCase().includes(q)
+      || (srv.text || "").toLowerCase().includes(q)
+      || (sw && (sw.name || "").toLowerCase().includes(q));
+  });
+  $("count").textContent = t("count_hits", { total: nodes.length, hits: hits.length }) + (hits.length > 30 ? t("count_top30") : "");
+  const shown = hits.slice(0, 30);
+  $("results-style").textContent = tryGenerate(subsetList(shown), genMod, genType);
+  for (const srv of shown){
+    const st = document.createElement("div"); st.className = "status";
+    const a = document.createElement("a"); a.href = hrefOf(srv);
+    const span = document.createElement("span"); span.className = "display-name";
+    const bdi = document.createElement("bdi"); bdi.textContent = t("sample_user");
+    span.appendChild(bdi); a.appendChild(span); st.appendChild(a);
+    const p = document.createElement("p");
+    p.textContent = t("sample_post_click", { fqdn: srv.fqdn });
+    st.appendChild(p);
+    st.onclick = () => { addMode = false; selObj = srv; showTab("edit"); };
+    box.appendChild(st);
+    const cap = document.createElement("div"); cap.className = "cap";
+    const sw = softDefOf(srv);
+    cap.textContent = srv.fqdn + (srv.sname ? " / sname: " + srv.sname : "") + " / " + (sw ? (sw.name || srv.icon) : srv.icon) + " / id " + (srv.id || "-");
+    box.appendChild(cap);
+  }
+}
+$("search").addEventListener("input", renderResults);
+
+/* ---- プレビュー (サーバー編集画面) ---- */
+function previewServers(){
+  const nodes = nodeEntries();
+  if (!nodes.length) return [];
+  const picks = [];
+  if (selObj && nodes.includes(selObj)) picks.push(selObj);
+  for (const f of ["fedibird.com", "mstdn.jp", "misskey.io"]){
+    const s = nodes.find(x => x.fqdn === f);
+    if (s && !picks.includes(s)) picks.push(s);
+  }
+  return picks.slice(0, 4);
+}
+function refreshPreview(){
+  if (!(listData && typeData)) return;
+  let picks = previewServers();
+  if (addMode && selObj && selObj.fqdn && !picks.includes(selObj)) picks = [selObj, ...picks].slice(0, 4);
+  $("preview-style").textContent = tryGenerate(subsetList(picks), genMod, genType);
+  const pv = $("preview"); pv.innerHTML = "";
+  const cf = document.createElement("div"); cf.className = "compose-form"; cf.textContent = t("preview_compose"); pv.appendChild(cf);
+  for (const srv of picks){
+    const st = document.createElement("div"); st.className = "status";
+    const a = document.createElement("a"); a.href = hrefOf(srv);
+    const span = document.createElement("span"); span.className = "display-name";
+    const bdi = document.createElement("bdi"); bdi.textContent = t("sample_user");
+    span.appendChild(bdi); a.appendChild(span); st.appendChild(a);
+    const p = document.createElement("p");
+    p.textContent = t("sample_post", { fqdn: srv.fqdn });
+    st.appendChild(p);
+    pv.appendChild(st);
+    const a1 = document.createElement("a"); a1.className = "status__display-name muted"; a1.href = hrefOf(srv); a1.textContent = t("preview_muted"); pv.appendChild(a1);
+    const a2 = document.createElement("a"); a2.className = "notification__display-name"; a2.href = hrefOf(srv); a2.textContent = t("preview_notification"); pv.appendChild(a2);
+  }
+  const ft = document.createElement("div"); ft.className = "getting-started__footer link-footer"; pv.appendChild(ft);
+}
+
+/* ---- サーバー編集 ---- */
+function expandColor(c){ // #abc -> #aabbcc (color input 用)
+  if (/^#[0-9a-fA-F]{3}$/.test(c)) return "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
+  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : "#000000";
+}
+function buildIconSelects(){
+  const cur = $("f-icon").value;
+  const s = $("f-icon"); s.innerHTML = "";
+  for (const sw of softEntries()){
+    const o = document.createElement("option");
+    o.value = sw.var; o.textContent = sw.var + (sw.name ? " - " + sw.name : "");
+    s.appendChild(o);
+  }
+  if (cur) s.value = cur;
+  buildSoftSelect();
+}
+function buildSoftSelect(){
+  const cur = $("soft-select").value || selSoftVar;
+  const s = $("soft-select"); s.innerHTML = "";
+  for (const sw of softEntries()){
+    const o = document.createElement("option");
+    o.value = sw.var; o.textContent = sw.var + (sw.name ? " - " + sw.name : "");
+    s.appendChild(o);
+  }
+  if (cur && softByVar(cur)) s.value = cur;
+  selSoftVar = s.value || null;
+}
+function effVal(srv, key){ // type1/5/6 での実効値 (ovr 優先)
+  if (srv.ovr && srv.ovr[key] !== undefined) return srv.ovr[key];
+  const d = softDefOf(srv) || {};
+  return d[key];
+}
+function setOvr(srv, key, value){
+  if (value === undefined){ if (srv.ovr) delete srv.ovr[key]; }
+  else { if (!srv.ovr) srv.ovr = {}; srv.ovr[key] = value; }
+  if (srv.ovr && Object.keys(srv.ovr).length === 0) delete srv.ovr;
+}
+function refreshOvrStates(){
+  const srv = selObj; if (!srv) return;
+  const d = softDefOf(srv) || {};
+  for (const k of ["bcolor", "scolor", "tcolor", "width"]){
+    const on = !!(srv.ovr && srv.ovr[k] !== undefined);
+    const st = $("st-" + k);
+    st.textContent = on ? t("state_override") : t("state_default", { v: d[k] !== undefined ? d[k] : "-" });
+    st.className = "state" + (on ? " on" : "");
+  }
+  const bon = !!(srv.ovr && srv.ovr.bicon !== undefined);
+  const bst = $("st-bicon");
+  bst.textContent = bon ? (srv.ovr.bicon === "transparent" ? t("state_override_noband") : t("state_override")) : t("state_default_plain");
+  bst.className = "state" + (bon ? " on" : "");
+  const w0 = (d.width || 14) + 3;
+  const w13 = ((srv.ovr && srv.ovr.width !== undefined) ? srv.ovr.width : (d.width || 14)) + 3;
+  $("pad-info").textContent = t("pad_info", { a: w0, b: w13 });
+}
+function fillServerForm(){
+  const srv = selObj;
+  $("edit-noselect").style.display = srv ? "none" : "";
+  $("edit-body").style.display = srv ? "" : "none";
+  if (!srv) { $("edit-title").textContent = t("tab_edit"); return; }
+  $("edit-title").textContent = addMode ? t("add_title") : t("edit_title_of", { fqdn: srv.fqdn });
+  $("del-server").style.display = addMode ? "none" : "";
+  $("f-fqdn").value = srv.fqdn || "";
+  $("f-sname").value = srv.sname || "";
+  $("f-text").value = srv.text || "";
+  $("f-icon").value = srv.icon;
+  updateSoftIconPreview();
+  for (const k of ["bcolor", "scolor", "tcolor"]){
+    const v = effVal(srv, k) || "";
+    $("f-" + k).value = v; $("c-" + k).value = expandColor(v);
+  }
+  $("f-width").value = (srv.ovr && srv.ovr.width !== undefined) ? srv.ovr.width : "";
+  $("f-width").placeholder = t("width_ph", { v: (softDefOf(srv) || {}).width || 14 });
+  $("f-bicon").value = (srv.ovr && srv.ovr.bicon !== undefined) ? srv.ovr.bicon : "";
+  refreshOvrStates();
+}
+function updateSoftIconPreview(){
+  const sw = softByVar($("f-icon").value);
+  $("soft-icon-preview").src = sw ? sw.data : "";
+}
+$("f-icon").addEventListener("change", e => {
+  if (!selObj) return;
+  selObj.icon = e.target.value;
+  markDirty(); updateSoftIconPreview(); fillServerForm(); refreshPreview();
+});
+function bindText(id, key){
+  $(id).addEventListener("input", e => {
+    if (!selObj) return;
+    const v = e.target.value;
+    if (key === "sname" && v === "") delete selObj.sname; else selObj[key] = v;
+    if (key === "fqdn"){
+      if (!addMode) $("edit-title").textContent = t("edit_title_of", { fqdn: v });
+      if (addMode) $("a-fqdn").value = v;
+    }
+    markDirty(); refreshPreview();
+  });
+}
+bindText("f-fqdn", "fqdn"); bindText("f-sname", "sname"); bindText("f-text", "text");
+function bindOvrColor(key){
+  $("f-" + key).addEventListener("input", e => {
+    if (!selObj) return;
+    const v = e.target.value;
+    const d = softDefOf(selObj) || {};
+    setOvr(selObj, key, v === d[key] ? undefined : v);
+    $("c-" + key).value = expandColor(v);
+    markDirty(); refreshOvrStates(); refreshPreview();
+  });
+  $("c-" + key).addEventListener("input", e => { $("f-" + key).value = e.target.value; $("f-" + key).dispatchEvent(new Event("input")); });
+}
+bindOvrColor("bcolor"); bindOvrColor("scolor"); bindOvrColor("tcolor");
+$("f-width").addEventListener("input", e => {
+  if (!selObj) return;
+  const v = e.target.value;
+  const d = softDefOf(selObj) || {};
+  if (v === "") setOvr(selObj, "width", undefined);
+  else {
+    const n = Number(v);
+    if (!Number.isNaN(n)) setOvr(selObj, "width", n === d.width ? undefined : n);
+  }
+  markDirty(); refreshOvrStates(); refreshPreview();
+});
+$("f-bicon").addEventListener("input", e => {
+  if (!selObj) return;
+  const v = e.target.value;
+  setOvr(selObj, "bicon", v === "" ? undefined : v);
+  markDirty(); refreshOvrStates(); refreshPreview();
+});
+for (const k of ["bcolor", "scolor", "tcolor", "width", "bicon"]){
+  $("rst-" + k).addEventListener("click", () => {
+    if (!selObj) return;
+    setOvr(selObj, k, undefined);
+    markDirty(); fillServerForm(); refreshPreview();
+  });
+}
+$("add-server").addEventListener("click", () => {
+  if (!listData) return alert(t("alert_need_list"));
+  startAddMode();
+});
+
+/* ---- 新規サーバー追加＋入力補助 ----
+   追加モードでは selObj が未登録の一時エントリを指す。「この内容で追加する」を
+   押すまでは listData に入らない。取得は nodeinfo を主に、Mastodon API /
+   Misskey API / manifest / favicon を補助に使い、取れたものだけを使う
+   (失敗しても落ちず、手入力にフォールバックする)。 */
+function startAddMode(){
+  addMode = true;
+  const defSoft = softEntries().find(s => (s.name || "").toLowerCase() === "mastodon") || softEntries()[0];
+  selObj = { kind: "node", fqdn: "", text: "", icon: defSoft ? defSoft.var : "2" };
+  $("a-fqdn").value = "";
+  $("a-result").style.display = "none";
+  $("a-soft").textContent = "";
+  $("a-soft-sub").textContent = "";
+  showTab("edit");
+  $("a-fqdn").focus();
+}
+function endAddMode(){
+  addMode = false;
+  $("assist-panel").style.display = "none";
+}
+$("a-cancel").addEventListener("click", () => {
+  endAddMode();
+  selObj = null;
+  showTab("search");
+});
+function findDup(fqdn){
+  const f = (fqdn || "").trim().toLowerCase();
+  if (!f) return null;
+  return nodeEntries().find(n => (n.fqdn || "").toLowerCase() === f) || null;
+}
+function jumpToExisting(dup){
+  endAddMode();
+  selObj = dup;
+  showTab("edit");
+}
+$("a-commit").addEventListener("click", () => {
+  if (!addMode || !selObj) return;
+  const fqdn = (selObj.fqdn || "").trim();
+  if (!fqdn) return alert(t("assist_need_fqdn"));
+  const dup = findDup(fqdn);
+  if (dup){
+    if (confirm(t("assist_dup", { fqdn }))) jumpToExisting(dup);
+    return;
+  }
+  selObj.fqdn = fqdn;
+  if (!selObj.text) selObj.text = fqdn;
+  if (!selObj.id) selObj.id = nextFreeId();
+  listData.push(selObj);
+  markDirty();
+  endAddMode();
+  showTab("edit");
+});
+
+/* 取得ヘルパー: 10秒でタイムアウトし、失敗したら null を返す (例外を外に出さない) */
+async function fetchTO(url, opts, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms || 10000);
+  try {
+    const r = await fetch(url, Object.assign({}, opts || {}, { signal: ctl.signal }));
+    return r && r.ok ? r : null;
+  } catch(e){ return null; }
+  finally { clearTimeout(timer); }
+}
+async function fetchJSON(url, opts){
+  const r = await fetchTO(url, opts);
+  if (!r) return null;
+  try { return await r.json(); } catch(e){ return null; }
+}
+async function getNodeinfo(fqdn){
+  const idx = await fetchJSON("https://" + fqdn + "/.well-known/nodeinfo");
+  if (!idx || !Array.isArray(idx.links)) return null;
+  const links = idx.links.filter(l => l && l.href && /nodeinfo/.test(l.rel || ""));
+  if (!links.length) return null;
+  const ver = l => { const m = /(\d+)\.(\d+)$/.exec(l.rel || ""); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
+  links.sort((a, b) => ver(b) - ver(a));
+  const ni = await fetchJSON(links[0].href);
+  if (!ni || !ni.software) return null;
+  return { name: ni.software.name || null, version: ni.software.version || null };
+}
+async function getMastodon(fqdn){
+  let j = await fetchJSON("https://" + fqdn + "/api/v2/instance");
+  if (!j) j = await fetchJSON("https://" + fqdn + "/api/v1/instance");
+  if (!j || (j.title === undefined && j.version === undefined)) return null;
+  const icons = [];
+  if (j.thumbnail){
+    if (typeof j.thumbnail === "string") icons.push(j.thumbnail);
+    else if (j.thumbnail.url) icons.push(j.thumbnail.url);
+  }
+  if (j.icon){
+    if (typeof j.icon === "string") icons.push(j.icon);
+    else if (Array.isArray(j.icon)) for (const ic of j.icon) if (ic && ic.src) icons.push(ic.src);
+    else if (j.icon.src) icons.push(j.icon.src);
+  }
+  return { title: j.title || null, version: j.version || null, icons };
+}
+async function getMisskey(fqdn){
+  const j = await fetchJSON("https://" + fqdn + "/api/meta", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "{}"
+  });
+  if (!j || (j.name === undefined && j.iconUrl === undefined && j.version === undefined)) return null;
+  return { name: j.name || null, iconUrl: j.iconUrl || null, version: j.version || null };
+}
+async function getManifest(fqdn){
+  const j = await fetchJSON("https://" + fqdn + "/manifest.json");
+  if (!j) return null;
+  const icons = [];
+  if (Array.isArray(j.icons)) for (const ic of j.icons){
+    if (ic && ic.src){ try { icons.push(new URL(ic.src, "https://" + fqdn + "/").href); } catch(e){} }
+  }
+  return { name: j.name || j.short_name || null, icons };
+}
+function matchSoftByName(name){
+  if (!name) return null;
+  const lower = String(name).toLowerCase();
+  return softEntries().find(s => (s.name || "").toLowerCase() === lower) || null;
+}
+
+/* 端折り加工 (旧 PHP の texto() と同じ考え方: 表示幅は全角2・半角1で数える) */
+function isWideChar(ch){
+  const c = ch.codePointAt(0);
+  return (c >= 0x1100 && c <= 0x115F) || (c >= 0x2E80 && c <= 0x9FFF)
+    || (c >= 0xA000 && c <= 0xA4CF) || (c >= 0xAC00 && c <= 0xD7A3)
+    || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFE30 && c <= 0xFE4F)
+    || (c >= 0xFF00 && c <= 0xFF60) || (c >= 0xFFE0 && c <= 0xFFE6)
+    || c >= 0x20000;
+}
+function textWidth(s){ let w = 0; for (const ch of s) w += isWideChar(ch) ? 2 : 1; return w; }
+function textoTrim(s){
+  if (textWidth(s) <= 24) return s;
+  let out = "", w = 0;
+  for (const ch of s){
+    const cw = isWideChar(ch) ? 2 : 1;
+    if (w + cw > 22) break;
+    out += ch; w += cw;
+  }
+  return out + "..";
+}
+function subdomainTrim(s){
+  const parts = String(s).split(".");
+  if (parts.length < 3) return null;
+  return ".." + parts.slice(1).join(".");
+}
+function applyTrim(text, mode){
+  if (mode === "texto") return textoTrim(text);
+  if (mode === "sub"){ const r = subdomainTrim(text); return r === null ? text : r; }
+  return text;
+}
+function selectedCandText(){
+  const r = document.querySelector("input[name='a-cand']:checked");
+  return r ? r.value : "";
+}
+function updateTrimPreview(){
+  const cand = selectedCandText();
+  const mode = $("a-trim").value;
+  const subOpt = $("a-trim").querySelector("option[value='sub']");
+  if (subOpt) subOpt.disabled = subdomainTrim(cand) === null;
+  $("a-text-preview").value = applyTrim(cand, mode);
+}
+$("a-trim").addEventListener("change", updateTrimPreview);
+$("a-apply-text").addEventListener("click", () => {
+  if (!selObj) return;
+  selObj.text = $("a-text-preview").value;
+  $("f-text").value = selObj.text;
+  markDirty(); refreshPreview();
+});
+
+/* アイコン候補: 表示は CORS 不要だが、データとして読むには取得が要る。
+   取得できて 1KB 以内に収まる場合だけ「個別アイコンとして使う」を出す */
+async function renderIconCandidates(cands){
+  const box = $("a-icons"); box.innerHTML = "";
+  $("a-icon-msg").textContent = "";
+  const jobs = cands.map(c => {
+    const wrap = document.createElement("div"); wrap.className = "icobox";
+    const img = document.createElement("img"); img.src = c.url; img.alt = "";
+    wrap.appendChild(img);
+    const lab = document.createElement("span"); lab.textContent = c.source;
+    wrap.appendChild(lab);
+    const slot = document.createElement("span");
+    wrap.appendChild(slot);
+    box.appendChild(wrap);
+    return { c, slot };
+  });
+  await Promise.all(jobs.map(async ({ c, slot }) => {
+    const r = await fetchTO(c.url);
+    let blob = null;
+    if (r){ try { blob = await r.blob(); } catch(e){ blob = null; } }
+    if (!blob){ slot.textContent = t("assist_icon_display_only"); return; }
+    if (blob.size > 1024){ slot.textContent = t("assist_icon_too_big", { size: blob.size }); return; }
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "sub mini"; btn.textContent = t("assist_use_icon");
+    btn.addEventListener("click", () => {
+      if (!selObj) return;
+      if (!selObj.id) selObj.id = nextFreeId();
+      const iv = tickerIconVar(selObj, typeData);
+      if (!iv.ok) return alert(t("alert_icon_excluded", { id: selObj.id, var: iv.var }));
+      if (!selObj.icon_data && individualCount() >= INDIVIDUAL_LIMIT)
+        return alert(t("alert_icon_limit", { limit: INDIVIDUAL_LIMIT }));
+      const fr = new FileReader();
+      fr.onload = () => {
+        selObj.icon_data = fr.result;
+        markDirty(); refreshPreview();
+        $("a-icon-msg").textContent = t("assist_icon_set");
+      };
+      fr.readAsDataURL(blob);
+    });
+    slot.appendChild(btn);
+  }));
+}
+
+let assistSeq = 0;
+$("a-fetch").addEventListener("click", async () => {
+  if (!addMode || !selObj) return;
+  const fqdn = $("a-fqdn").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  if (!fqdn) return alert(t("assist_need_fqdn"));
+  const dup = findDup(fqdn);
+  if (dup){
+    if (confirm(t("assist_dup", { fqdn }))) jumpToExisting(dup);
+    return;
+  }
+  selObj.fqdn = fqdn;
+  $("a-fqdn").value = fqdn;
+  $("f-fqdn").value = fqdn;
+  const seq = ++assistSeq;
+  const btn = $("a-fetch");
+  btn.disabled = true; btn.textContent = t("assist_fetching");
+  const [ni, ms, mk, mf] = await Promise.all([
+    getNodeinfo(fqdn), getMastodon(fqdn), getMisskey(fqdn), getManifest(fqdn)
+  ]);
+  if (seq !== assistSeq) return;
+  btn.disabled = false; btn.textContent = t("assist_fetch");
+
+  /* ソフト判定: nodeinfo の software.name が主。無ければ API の応答から推定する */
+  let detected = null;
+  if (ni && ni.name) detected = { name: ni.name, version: ni.version, soft: matchSoftByName(ni.name) };
+  else if (ms){
+    // Mastodon 互換 API は他ソフトも実装する。version の "(compatible; Pleroma 2.5.0)" のような自己申告があればそちらを名前に使う
+    const compat = /compatible;\s*([A-Za-z0-9._-]+)/.exec(ms.version || "");
+    const nm = compat ? compat[1] : "Mastodon";
+    detected = { name: nm, version: ms.version, soft: matchSoftByName(nm) };
+  }
+  else if (mk) detected = { name: "Misskey", version: mk.version, soft: matchSoftByName("Misskey") };
+
+  $("a-result").style.display = "";
+  const softEl = $("a-soft"), subEl = $("a-soft-sub");
+  const sources = [];
+  if (ni) sources.push("nodeinfo");
+  if (ms) sources.push("Mastodon API");
+  if (mk) sources.push("Misskey API");
+  if (mf) sources.push("manifest");
+  if (!detected && !sources.length){
+    softEl.textContent = t("assist_no_info");
+    softEl.className = "";
+    subEl.textContent = "";
+  } else if (detected){
+    softEl.textContent = (detected.soft ? detected.soft.name : detected.name) + (detected.version ? " " + detected.version : "");
+    if (detected.soft){
+      softEl.className = "";
+      subEl.textContent = t("assist_matched", { name: detected.soft.name });
+      selObj.icon = detected.soft.var;
+    } else {
+      softEl.className = "unknown";
+      subEl.textContent = t("assist_unknown_soft", { name: detected.name });
+    }
+    if (sources.length) subEl.textContent += " / " + t("assist_sources", { list: sources.join(", ") });
+  } else {
+    softEl.textContent = "";
+    subEl.textContent = t("assist_sources", { list: sources.join(", ") });
+  }
+
+  /* 表示テキスト候補: fqdn そのまま + 取れたインスタンス名 (重複はまとめる) */
+  const candBox = $("a-text-cands"); candBox.innerHTML = "";
+  const cands = [{ value: fqdn, label: fqdn + " (" + t("assist_cand_fqdn") + ")" }];
+  const seen = new Set([fqdn]);
+  for (const nm of [ms && ms.title, mk && mk.name, mf && mf.name]){
+    if (nm && !seen.has(nm)){ seen.add(nm); cands.push({ value: nm, label: nm + " (" + t("assist_cand_name") + ")" }); }
+  }
+  cands.forEach((c, i) => {
+    const lab = document.createElement("label"); lab.className = "candrow";
+    const r = document.createElement("input");
+    r.type = "radio"; r.name = "a-cand"; r.value = c.value;
+    if (i === 0) r.checked = true;
+    r.addEventListener("change", updateTrimPreview);
+    lab.appendChild(r);
+    lab.appendChild(document.createTextNode(" " + c.label));
+    candBox.appendChild(lab);
+  });
+  updateTrimPreview();
+
+  /* アイコン候補: Misskey iconUrl を筆頭に、取れたものを全部並べる (重複は1つに) */
+  const iconCands = [];
+  const seenUrl = new Set();
+  const pushIcon = (url, source) => { if (url && !seenUrl.has(url)){ seenUrl.add(url); iconCands.push({ url, source }); } };
+  if (mk) pushIcon(mk.iconUrl, "Misskey iconUrl");
+  if (ms) for (const u of ms.icons) pushIcon(u, "Mastodon thumbnail/icon");
+  if (mf) for (const u of mf.icons.slice(0, 3)) pushIcon(u, "manifest");
+  pushIcon("https://" + fqdn + "/favicon.ico", "favicon");
+  renderIconCandidates(iconCands);
+
+  fillServerForm();
+  refreshPreview();
+});
+$("del-server").addEventListener("click", () => {
+  if (!selObj) return;
+  if (!confirm(t("confirm_delete", { fqdn: selObj.fqdn }))) return;
+  listData.splice(listData.indexOf(selObj), 1);
+  selObj = null;
+  markDirty(); showTab("search");
+});
+
+/* ---- 個別アイコン ---- */
+function refreshIconScreen(){
+  const srv = selObj;
+  $("icon-noselect").style.display = srv ? "none" : "";
+  $("icon-body").style.display = srv ? "" : "none";
+  $("icon-title").textContent = srv ? t("icon_title_of", { fqdn: srv.fqdn }) : t("tab_icon");
+  if (srv){
+    $("icon-server-name").textContent = srv.fqdn + " (id " + (srv.id || "-") + ")";
+    const has = !!srv.icon_data;
+    $("indiv-icon-preview").src = has ? srv.icon_data : "";
+    let msg;
+    if (has){
+      const iv = tickerIconVar(srv, typeData);
+      msg = iv.ok ? t("icon_status_set", { var: iv.var }) : t("icon_status_set_bad");
+    } else {
+      const iv = srv.id ? tickerIconVar(srv, typeData) : { ok: true };
+      msg = iv.ok === false && iv.reason === "collision"
+        ? t("icon_status_collision", { var: iv.var })
+        : t("icon_status_none");
+    }
+    $("indiv-status").textContent = msg;
+  }
+  $("indiv-count").textContent = t("icon_count", { n: individualCount(), limit: INDIVIDUAL_LIMIT });
+  const box = $("icon-list"); box.innerHTML = "";
+  const holders = nodeEntries().filter(s => s.icon_data);
+  if (!holders.length){
+    const d = document.createElement("div"); d.className = "muted"; d.textContent = t("icon_list_empty");
+    box.appendChild(d);
+  }
+  for (const s of holders){
+    const iv = tickerIconVar(s, typeData);
+    const row = document.createElement("div"); row.className = "row" + (s === srv ? " sel" : "");
+    const img = document.createElement("img");
+    img.src = s.icon_data; img.alt = "";
+    img.style.cssText = "width:16px;height:16px;object-fit:contain;background:#888";
+    row.appendChild(img);
+    const label = document.createElement("span");
+    label.textContent = s.fqdn + " （--" + (iv.var || "?") + "）";
+    row.appendChild(label);
+    row.onclick = () => { selObj = s; refreshIconScreen(); };
+    box.appendChild(row);
+  }
+}
+$("f-indiv").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f || !selObj) return;
+  if (!selObj.id) selObj.id = nextFreeId();
+  const iv = tickerIconVar(selObj, typeData);
+  if (!iv.ok) return alert(t("alert_icon_excluded", { id: selObj.id, var: iv.var }));
+  if (!selObj.icon_data && individualCount() >= INDIVIDUAL_LIMIT)
+    return alert(t("alert_icon_limit", { limit: INDIVIDUAL_LIMIT }));
+  if (f.size > 1024) return alert(t("alert_icon_size", { size: f.size }));
+  const r = new FileReader();
+  r.onload = () => { selObj.icon_data = r.result; markDirty(); refreshIconScreen(); };
+  r.readAsDataURL(f);
+});
+$("indiv-clear").addEventListener("click", () => {
+  if (!selObj || !selObj.icon_data) return;
+  delete selObj.icon_data; markDirty(); refreshIconScreen();
+});
+
+/* ---- ソフトウェア既定値 ---- */
+$("soft-select").addEventListener("change", e => { selSoftVar = e.target.value; fillSoftForm(); });
+function currentSoft(){ return selSoftVar ? softByVar(selSoftVar) : null; }
+function fillSoftForm(){
+  buildSoftSelect();
+  const sw = currentSoft();
+  if (!sw) return;
+  $("soft-select").value = sw.var;
+  $("soft-icon-preview2").src = sw.data || "";
+  $("soft-usage").textContent = t("usage_count", { n: nodeEntries().filter(n => n.icon === sw.var).length });
+  $("s-name").value = sw.name || "";
+  $("s-width").value = sw.width || 14;
+  for (const k of ["bcolor", "scolor", "tcolor"]){ $("sf-" + k).value = sw[k] || ""; $("cs-" + k).value = expandColor(sw[k] || "#000000"); }
+  $("soft-data-info").textContent = sw.data ? t("logo_info", { n: sw.data.length }) : t("none");
+}
+function bindSoft(id, key, isNum){
+  $(id).addEventListener("input", e => {
+    const sw = currentSoft(); if (!sw) return;
+    sw[key] = isNum ? Number(e.target.value) : e.target.value;
+    if (key === "name") buildIconSelects();
+    markDirty(); refreshPreview();
+  });
+}
+bindSoft("s-name", "name"); bindSoft("s-width", "width", true);
+bindSoft("sf-bcolor", "bcolor"); bindSoft("sf-scolor", "scolor"); bindSoft("sf-tcolor", "tcolor");
+for (const k of ["bcolor", "scolor", "tcolor"]){
+  $("cs-" + k).addEventListener("input", e => { $("sf-" + k).value = e.target.value; $("sf-" + k).dispatchEvent(new Event("input")); });
+}
+
+/* ---- テンプレート編集 ---- */
+$("temp-unlock").addEventListener("change", e => {
+  $("temp-json").disabled = !e.target.checked;
+  $("temp-apply").disabled = !e.target.checked;
+});
+$("temp-apply").addEventListener("click", () => {
+  let obj;
+  try { obj = JSON.parse($("temp-json").value); } catch(err){ return alert(t("alert_temp_json", { msg: err.message })); }
+  // 差し替えは「含まれているマスだけ」で成立させる (全マスそろっていなくてよい)。
+  // 各マスのキー形式 ("330-0" 形式、type 番号は 0〜9) と必須キーだけを検証する。
+  if (!obj || typeof obj !== "object" || Array.isArray(obj) || !Object.keys(obj).length)
+    return alert(t("err_type_format"));
+  for (const k of Object.keys(obj)){
+    if (!/^\d{3}-[0-9]$/.test(k)) return alert(t("err_type_format"));
+    const c = obj[k];
+    if (!c || typeof c !== "object") return alert(t("alert_temp_bad_format", { cell: k }));
+    for (const key of ["prefix", "common_vars", "icon_value_pattern", "after_root_separator", "rule_separator", "special_rules", "ruleA", "ruleB", "tail"])
+      if (!(key in c)) return alert(t("alert_temp_missing_key", { cell: k, key }));
+    if (!Array.isArray(c.common_vars) || !Array.isArray(c.special_rules) || c.special_rules.length !== 2)
+      return alert(t("alert_temp_bad_format", { cell: k }));
+  }
+  if (!confirm(t("confirm_temp_replace"))) return;
+  typeData = obj; markDirty(); buildModTypeSelects(); refreshPreview(); renderResults();
+  alert(t("alert_temp_replaced"));
+});
+
+/* ---- 保存・生成 ---- */
+function download(name, text, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: type || "application/json" }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("save-list").addEventListener("click", () => {
+  if (!listData) return;
+  download("list.json", JSON.stringify(listData, null, 1)); clearDirty();
+});
+$("save-type").addEventListener("click", () => { if (typeData) download("type.json", JSON.stringify(typeData, null, 1)); });
+function generateCurrent(){
+  try { return tickerGenerate(listData, typeData, genMod, genType); }
+  catch(e){ alert(t("alert_gen_failed", { msg: e.message })); return null; }
+}
+$("out-css").addEventListener("click", () => {
+  if (!(listData && typeData)) return alert(t("alert_need_data"));
+  const css = generateCurrent();
+  if (css !== null) $("css-out").value = css;
+});
+$("save-css").addEventListener("click", () => {
+  if (!(listData && typeData)) return alert(t("alert_need_data"));
+  const css = generateCurrent();
+  if (css !== null) download(genMod + "-" + genType + ".css", css, "text/css");
+});
+</script>
+</body>
+</html>
